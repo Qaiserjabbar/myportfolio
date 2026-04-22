@@ -1,0 +1,984 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { motion, useInView } from 'framer-motion';
+import { 
+  Menu, X, Download, ExternalLink, Github, Linkedin, Mail, 
+  MapPin, Award, Bug, CheckCircle 
+} from 'lucide-react';
+
+interface Project {
+  id: number;
+  title: string;
+  description: string;
+  tools: string[];
+  type: string;
+  achievements: string[];
+  github?: string;
+  demo?: string;
+  image?: string;
+}
+
+interface Testimonial {
+  id: number;
+  name: string;
+  role: string;
+  company: string;
+  quote: string;
+  avatar: string;
+}
+
+const projects: Project[] = [
+  {
+    id: 1,
+    title: "E-Commerce Platform Testing",
+    description: "Comprehensive testing of a full-stack e-commerce website including checkout flow, user authentication, and payment integration.",
+    tools: ["Selenium", "Postman", "JIRA"],
+    type: "Manual & Functional Testing",
+    achievements: ["Identified 45 critical bugs", "Improved test coverage by 85%", "Created 120+ test cases"],
+    github: "#",
+    demo: "#",
+    image: "/images/project1.jpg"
+  },
+  {
+    id: 2,
+    title: "Mobile Banking App QA",
+    description: "End-to-end testing for a fintech mobile application focusing on security, performance, and cross-device compatibility.",
+    tools: ["Appium", "Postman", "BrowserStack"],
+    type: "Mobile & API Testing",
+    achievements: ["Discovered security vulnerabilities", "Validated 50+ user flows", "Reduced crash rate by 92%"],
+    github: "#",
+    demo: "#",
+    image: "/images/project2.jpg"
+  },
+  {
+    id: 3,
+    title: "REST API Automation Suite",
+    description: "Developed automated test suite for a microservices architecture using Postman and custom JavaScript frameworks.",
+    tools: ["Postman", "JavaScript", "Newman"],
+    type: "API Testing & Automation",
+    achievements: ["Automated 85 API endpoints", "Created CI/CD testing pipeline", "Reduced testing time by 70%"],
+    github: "#",
+    image: "/images/project3.jpg"
+  },
+  {
+    id: 4,
+    title: "SaaS Product Regression Testing",
+    description: "Ongoing regression and smoke testing for a B2B SaaS platform with weekly releases.",
+    tools: ["Cypress", "TestRail", "JIRA"],
+    type: "Automation & Regression",
+    achievements: ["Maintained 98% pass rate", "Automated 200+ test scenarios", "Collaborated with 12 developers"],
+    github: "#",
+    demo: "#",
+    image: "/images/project4.jpg"
+  },
+  {
+    id: 5,
+    title: "AI Chatbot Quality Assurance",
+    description: "Testing and validation of an LLM-powered customer support chatbot including accuracy, response time and edge cases.",
+    tools: ["Python", "Postman", "Custom Scripts"],
+    type: "AI/LLM Testing",
+    achievements: ["Tested 1000+ conversation paths", "Achieved 96% response accuracy", "Documented 50+ failure modes"],
+    github: "#",
+    image: "/images/project5.jpg"
+  }
+];
+
+const testimonials: Testimonial[] = [
+  {
+    id: 1,
+    name: "Sarah Ahmed",
+    role: "Product Manager",
+    company: "Nexlify Solutions",
+    quote: "Qaiser's attention to detail and thorough testing approach helped us launch our product with confidence. His bug reports were always clear and actionable.",
+    avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150"
+  },
+  {
+    id: 2,
+    name: "Omar Farooq",
+    role: "CTO",
+    company: "TechVista Inc",
+    quote: "Working with Qaiser on our automation initiatives has been fantastic. He's proactive, quick to learn new tools, and always focused on delivering quality.",
+    avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150"
+  },
+  {
+    id: 3,
+    name: "Ayesha Khan",
+    role: "QA Lead",
+    company: "InnovateLabs",
+    quote: "Qaiser is one of the most dedicated QA professionals I've worked with. His contributions to our test documentation and process improvements are invaluable.",
+    avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150"
+  }
+];
+
+const skills = [
+  { name: "Manual Testing", level: 95 },
+  { name: "Functional Testing", level: 92 },
+  { name: "Regression Testing", level: 90 },
+  { name: "API Testing", level: 88 },
+  { name: "UI/UX Testing", level: 85 },
+  { name: "Test Case Design", level: 93 },
+  { name: "Bug Reporting", level: 95 },
+  { name: "Selenium", level: 35 },
+  { name: "Cypress", level: 50 },
+  { name: "Postman", level: 90 },
+  { name: "SQL", level: 82 },
+  { name: "JavaScript", level: 78 },
+  { name: "Mobile Testing", level: 80 },
+  { name: "Agile/Scrum", level: 88 },
+];
+
+function AnimatedCounter({ end, suffix = "", className = "" }: { end: number; suffix?: string; className?: string }) {
+  const [count, setCount] = useState(0);
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true });
+
+  useEffect(() => {
+    if (!inView) return;
+    
+    let start = 0;
+    const duration = 1500;
+    const increment = Math.ceil(end / 50);
+    
+    const timer = setInterval(() => {
+      start += increment;
+      if (start >= end) {
+        setCount(end);
+        clearInterval(timer);
+      } else {
+        setCount(start);
+      }
+    }, duration / 50);
+
+    return () => clearInterval(timer);
+  }, [inView, end]);
+
+  return (
+    <div ref={ref} className={className}>
+      {count}{suffix}
+    </div>
+  );
+}
+
+function App() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    subject: '',
+    message: ''
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const scrollToSection = (id: string) => {
+    const element = document.getElementById(id);
+    if (element) {
+      const offset = 80;
+      const elementPosition = element.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - offset;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth'
+      });
+    }
+    setIsMenuOpen(false);
+  };
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    
+    setTimeout(() => {
+      alert("Thank you for your message! I'll get back to you soon.");
+      setFormData({ name: '', email: '', subject: '', message: '' });
+      setIsSubmitting(false);
+    }, 1200);
+  };
+
+  const navLinks = [
+    { name: 'About', id: 'about' },
+    { name: 'Skills', id: 'skills' },
+    { name: 'Projects', id: 'projects' },
+    { name: 'Experience', id: 'experience' },
+    { name: 'Learning', id: 'learning' },
+    { name: 'Contact', id: 'contact' }
+  ];
+
+  return (
+    <div className="bg-zinc-950 text-white overflow-x-hidden">
+      {/* Navbar */}
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-zinc-950/90 backdrop-blur-lg border-b border-zinc-800">
+        <div className="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-500 to-cyan-400 flex items-center justify-center">
+              <span className="text-white font-bold text-xl">QJ</span>
+            </div>
+            <div>
+              <div className="font-semibold text-2xl tracking-tighter">Qaiser Jabbar</div>
+              <div className="text-[10px] text-zinc-500 -mt-1">SQA ENGINEER</div>
+            </div>
+          </div>
+
+          {/* Desktop Navigation */}
+          <div className="hidden md:flex items-center gap-10 text-sm uppercase tracking-widest">
+            {navLinks.map(link => (
+              <button 
+                key={link.id}
+                onClick={() => scrollToSection(link.id)}
+                className="hover:text-violet-400 transition-colors duration-300"
+              >
+                {link.name}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex items-center gap-4">
+            <motion.a 
+              href="https://www.linkedin.com/in/qaiser-jabbar-2b89b922a" 
+              target="_blank"
+              whileHover={{ scale: 1.05 }}
+              className="hidden md:flex items-center gap-2 px-6 py-2.5 rounded-full border border-violet-500/30 hover:border-violet-400 text-sm font-medium transition-all hover:bg-violet-500/10"
+            >
+              <Linkedin className="w-4 h-4" />
+              LinkedIn
+            </motion.a>
+            
+            <button 
+              onClick={() => scrollToSection('contact')}
+              className="px-6 py-2.5 bg-white text-black rounded-full text-sm font-semibold hover:bg-zinc-200 transition-all flex items-center gap-2"
+            >
+              <Mail className="w-4 h-4" />
+              HIRE ME
+            </button>
+
+            <button 
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              className="md:hidden p-2"
+            >
+              {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Menu */}
+        {isMenuOpen && (
+          <motion.div 
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="md:hidden bg-zinc-950 border-t border-zinc-800 py-6 px-6"
+          >
+            <div className="flex flex-col gap-6 text-lg">
+              {navLinks.map(link => (
+                <button 
+                  key={link.id}
+                  onClick={() => scrollToSection(link.id)}
+                  className="text-left hover:text-violet-400 transition-colors"
+                >
+                  {link.name}
+                </button>
+              ))}
+              <a href="https://www.linkedin.com/in/qaiser-jabbar-2b89b922a" target="_blank" className="flex items-center gap-3 text-violet-400">
+                <Linkedin className="w-5 h-5" /> LinkedIn
+              </a>
+            </div>
+          </motion.div>
+        )}
+      </nav>
+
+      {/* HERO */}
+      <section className="min-h-screen relative flex items-center pt-16 overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(at_center,#4f46e510_0%,transparent_70%)]"></div>
+        
+        {/* Background Image */}
+        <div 
+          className="absolute inset-0 bg-cover bg-center opacity-20"
+          style={{ backgroundImage: "url('/images/hero-bg.jpg')" }}
+        />
+        
+        <div className="max-w-7xl mx-auto px-6 relative z-10 grid md:grid-cols-12 gap-12 items-center">
+          <div className="md:col-span-7">
+            <motion.div 
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+            >
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-sm mb-6">
+                <div className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+                AVAILABLE FOR OPPORTUNITIES
+              </div>
+              
+              <h1 className="text-7xl md:text-[92px] font-semibold tracking-tighter leading-none mb-4">
+                QAISER<br />JABBAR
+              </h1>
+              
+              <div className="text-2xl md:text-4xl text-violet-400 tracking-tight mb-6">
+                Software Quality Assurance Engineer
+              </div>
+              
+              <p className="max-w-lg text-xl text-zinc-400 mb-12">
+                Ensuring pixel-perfect quality through meticulous testing, 
+                automation excellence, and a passion for flawless software.
+              </p>
+
+              <div className="flex flex-wrap gap-4">
+                <motion.button 
+                  onClick={() => scrollToSection('projects')}
+                  whileHover={{ scale: 1.03 }}
+                  whileTap={{ scale: 0.985 }}
+                  className="px-8 py-4 bg-white text-black rounded-2xl font-semibold flex items-center gap-3 group"
+                >
+                  VIEW PROJECTS
+                  <ExternalLink className="group-hover:rotate-45 transition-transform" />
+                </motion.button>
+                
+                
+                <motion.button 
+                  onClick={() => scrollToSection('contact')}
+                  whileHover={{ scale: 1.03 }}
+                  className="px-8 py-4 border border-violet-500 text-violet-400 hover:bg-violet-500 hover:text-white rounded-2xl font-medium transition-all"
+                >
+                  LET'S CONNECT
+                </motion.button>
+              </div>
+            </motion.div>
+
+            {/* Stats */}
+            <div className="mt-16 grid grid-cols-3 gap-8">
+              <div>
+                <AnimatedCounter end={87} suffix="+" className="text-5xl font-semibold text-violet-400" />
+                <div className="text-sm text-zinc-500 mt-1 tracking-widest">BUGS FOUND</div>
+              </div>
+              <div>
+                <AnimatedCounter end={42} suffix="+" className="text-5xl font-semibold text-violet-400" />
+                <div className="text-sm text-zinc-500 mt-1 tracking-widest">TEST CASES</div>
+              </div>
+              <div>
+                <AnimatedCounter end={14} suffix="+" className="text-5xl font-semibold text-violet-400" />
+                <div className="text-sm text-zinc-500 mt-1 tracking-widest">PROJECTS</div>
+              </div>
+            </div>
+          </div>
+
+          {/* Profile Image */}
+          <div className="md:col-span-5 relative flex justify-center">
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 1, delay: 0.3 }}
+              className="relative"
+            >
+              <div className="w-80 h-80 md:w-[420px] md:h-[420px] rounded-[4rem] overflow-hidden border-4 border-white/10 shadow-2xl">
+                <img 
+                  src="/images/profile.jpg" 
+                  alt="Qaiser Jabbar"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              
+              {/* Decorative rings */}
+              <div className="absolute -inset-8 border border-violet-500/30 rounded-[5rem] -z-10"></div>
+              <div className="absolute -inset-16 border border-cyan-400/20 rounded-[6rem] -z-10"></div>
+            </motion.div>
+          </div>
+        </div>
+
+        <div className="absolute bottom-12 left-1/2 flex flex-col items-center gap-2 text-xs tracking-[3px] opacity-60">
+          SCROLL TO EXPLORE
+          <div className="w-px h-12 bg-gradient-to-b from-transparent via-white to-transparent"></div>
+        </div>
+      </section>
+
+      {/* ABOUT */}
+      <section id="about" className="py-28 border-t border-zinc-900 bg-zinc-950">
+        <div className="max-w-5xl mx-auto px-6">
+          <div className="flex flex-col lg:flex-row gap-16">
+            <div className="lg:w-5/12">
+              <div className="sticky top-28">
+                <div className="uppercase text-xs tracking-[2px] text-violet-400 mb-3">CHAPTER 01 — ABOUT</div>
+                <h2 className="text-6xl font-semibold tracking-tighter leading-none">Crafting Quality<br />One Test at a Time</h2>
+                
+                <div className="mt-8 flex items-center gap-4">
+                  <div className="h-px w-12 bg-white"></div>
+                  <div className="text-sm">PAKISTAN BASED</div>
+                </div>
+              </div>
+            </div>
+            
+            <div className="lg:w-7/12 text-lg text-zinc-300 leading-relaxed space-y-8">
+              <p>
+                With over 2 years of experience in Software Quality Assurance, I am passionate about 
+                ensuring that digital products exceed user expectations. My expertise spans manual testing, 
+                exploratory testing, and test documentation.
+              </p>
+              
+              <p>
+                Currently expanding my skillset into QA Automation, API testing, and AI-powered testing methodologies. 
+                I thrive in agile environments where collaboration with developers and stakeholders helps deliver 
+                exceptional software experiences.
+              </p>
+              
+              <div className="grid grid-cols-2 gap-8 pt-6 border-t border-zinc-800 text-sm">
+                <div>
+                  <div className="font-mono text-xs text-zinc-500 mb-4">CURRENT FOCUS</div>
+                  <div className="space-y-4">
+                    <div className="flex items-start gap-3">
+                      <CheckCircle className="w-5 h-5 text-emerald-400 mt-0.5" />
+                      <div>Automation Frameworks</div>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <CheckCircle className="w-5 h-5 text-emerald-400 mt-0.5" />
+                      <div>API &amp; Performance Testing</div>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <CheckCircle className="w-5 h-5 text-emerald-400 mt-0.5" />
+                      <div>AI-Assisted Quality Assurance</div>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <div className="font-mono text-xs text-zinc-500 mb-4">EDUCATION</div>
+                  <div className="space-y-6">
+                    <div>
+                      <div className="font-semibold">BS Software Engineering</div>
+                      <div className="text-xs text-zinc-500">National University of Modern Languages (NUML) • 2022 — 2026</div>
+                    </div>
+                    <div className="text-sm opacity-70">
+                      ISTQB Certified Tester<br />
+                      Advanced Selenium Practitioner
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SKILLS */}
+      <section id="skills" className="py-24 bg-zinc-900">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="flex justify-between items-end mb-16">
+            <div>
+              <div className="text-xs uppercase tracking-widest text-violet-400">CHAPTER 02</div>
+              <h2 className="text-6xl font-semibold tracking-tighter">Core Competencies</h2>
+            </div>
+            <div className="hidden md:block text-right max-w-xs text-sm text-zinc-400">
+              From manual testing to modern automation tools, I bring a complete quality toolkit to every project.
+            </div>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-x-16 gap-y-12">
+            {skills.map((skill, index) => (
+              <motion.div 
+                key={skill.name}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.03 }}
+                className="group"
+              >
+                <div className="flex justify-between items-baseline mb-3">
+                  <div className="font-medium text-lg">{skill.name}</div>
+                  <div className="text-xs font-mono text-zinc-500 tabular-nums">{skill.level}%</div>
+                </div>
+                
+                <div className="h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+                  <motion.div 
+                    className="h-full bg-gradient-to-r from-violet-500 to-cyan-400 rounded-full"
+                    initial={{ width: 0 }}
+                    whileInView={{ width: `${skill.level}%` }}
+                    transition={{ duration: 1.2, ease: "easeOut" }}
+                  />
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* PROJECTS */}
+      <section id="projects" className="py-28 border-t border-zinc-900">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center mb-16">
+            <div className="inline px-5 py-2 rounded-full bg-white/5 text-xs tracking-widest mb-4">CHAPTER 03</div>
+            <h2 className="text-6xl font-semibold tracking-[-2px]">Featured Testing Projects</h2>
+            <p className="mt-4 max-w-md mx-auto text-zinc-400">Real projects. Real impact. Real quality delivered.</p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {projects.map((project, index) => (
+              <motion.div 
+                key={project.id}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: Math.min(index * 0.06, 0.4) }}
+                className="group bg-zinc-900 border border-zinc-800 rounded-3xl overflow-hidden hover:border-violet-500/50 transition-all duration-500 flex flex-col h-full"
+              >
+                <div className="h-56 bg-zinc-800 relative overflow-hidden">
+                  {project.image ? (
+                    <img 
+                      src={project.image} 
+                      alt={project.title}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  ) : (
+                    <>
+                      <div className="absolute inset-0 bg-[linear-gradient(45deg,#27272a_25%,transparent_25%,transparent_75%,#27272a_75%)] bg-[length:40px_40px] opacity-40"></div>
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <div className="text-[140px] font-black text-white/5 group-hover:text-white/10 transition-colors">Q{project.id}</div>
+                      </div>
+                    </>
+                  )}
+                  
+                  <div className="absolute top-6 right-6 px-4 py-1 bg-black/70 text-[10px] font-mono tracking-widest rounded-full backdrop-blur-md">
+                    {project.type.split(' ')[0]}
+                  </div>
+                </div>
+
+                <div className="p-8 flex flex-col flex-1">
+                  <h3 className="font-semibold text-2xl mb-4 group-hover:text-violet-300 transition-colors">{project.title}</h3>
+                  
+                  <p className="text-zinc-400 text-[15px] leading-relaxed mb-7 flex-1">
+                    {project.description}
+                  </p>
+                  
+                  <div className="flex flex-wrap gap-2 mb-8">
+                    {project.tools.map(tool => (
+                      <span key={tool} className="text-[10px] px-4 py-1 border border-zinc-700 rounded-full text-zinc-400">
+                        {tool}
+                      </span>
+                    ))}
+                  </div>
+                  
+                  <div className="pt-6 border-t border-zinc-800 text-sm">
+                    <div className="font-mono text-xs text-emerald-400 mb-4">KEY ACHIEVEMENTS</div>
+                    <ul className="space-y-2 text-xs text-zinc-400">
+                      {project.achievements.map((achievement, i) => (
+                        <li key={i} className="flex gap-2">
+                          <span className="text-emerald-400">↳</span> {achievement}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  
+                  <div className="flex gap-3 mt-auto pt-8">
+                    {project.github && (
+                      <a href={project.github} target="_blank" className="flex-1 flex items-center justify-center gap-2 border border-white/20 hover:bg-white/5 py-3 rounded-2xl text-xs transition-colors">
+                        <Github className="w-3.5 h-3.5" /> CODE
+                      </a>
+                    )}
+                    {project.demo && (
+                      <a href={project.demo} target="_blank" className="flex-1 flex items-center justify-center gap-2 bg-white text-black py-3 rounded-2xl text-xs font-semibold">
+                        VIEW REPORT <ExternalLink className="w-3 h-3" />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* EXPERIENCE */}
+      <section id="experience" className="py-28 bg-zinc-900">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="mb-16">
+            <div className="text-xs tracking-[2px] text-violet-400 mb-2">CHAPTER 04 — JOURNEY</div>
+            <h2 className="text-6xl font-semibold tracking-tighter">Professional Experience</h2>
+          </div>
+
+          <div className="space-y-20 relative before:absolute before:left-6 before:top-8 before:bottom-8 before:w-px before:bg-gradient-to-b before:from-transparent before:via-zinc-700 before:to-transparent">
+            {[
+              {
+                role: "Software Quality Assurance Engineer",
+                company: "Eclix Tech",
+                period: "Sep 2025 — PRESENT",
+                location: "Faisalabad, Pakistan",
+                description: "QA for 3 major client projects. Responsible for functional, regression, and integration testing across desktop and mobile applications.",
+                bullets: [
+                  "Created and executed 600+ detailed test cases",
+                  "Reduced production defects by 76% through improved QA processes",
+                  "Implemented automated smoke tests using Cypress",
+                  
+                ]
+              },
+              {
+                role: "Senior SQA Engineer",
+                company: "Sky Infinit",
+                period: "JUN 2025 — AUG 2025",
+                location: "Faisalabad, Pakistan",
+                description: "Conducted manual testing for multiple web applications and REST APIs. Worked closely with development team to improve product quality.",
+                bullets: [
+                  "Reported and tracked 200+ bugs using JIRA",
+                  "Developed comprehensive test documentation",
+                  "Conducted usability and accessibility testing",
+                  "Participated in daily standups and sprint planning"
+                ]
+              },
+              {
+    role: "Software Quality Assurance Intern",
+    company: "Enzipe",
+    period: "May 2024 — Aug 2024",
+    location: "Faisalabad, Pakistan",
+    description: "Worked as a QA Intern contributing to web and mobile application testing. Assisted in functional and regression testing, ensuring product quality and identifying critical bugs before release.",
+    bullets: [
+      "Created and executed 150+ test cases for web applications",
+      "Reported and tracked bugs using JIRA with clear documentation",
+      "Performed functional and regression testing on multiple modules",
+      "Collaborated with developers to verify bug fixes and improvements"
+    ]
+  },
+  {
+    role: "Flutter Developer Intern",
+    company: "Technupur",
+    period: "Jun 2025 — Aug 2025",
+    location: "Faisalabad, Pakistan",
+    description: "Worked as a Flutter Developer Intern, contributing to the development of cross-platform mobile applications. Assisted in building responsive UI, integrating APIs, and improving app performance.",
+    bullets: [
+      "Developed and maintained mobile app features using Flutter",
+      "Integrated REST APIs and handled dynamic data in applications",
+      "Improved UI/UX by implementing responsive and user-friendly designs",
+      "Collaborated with team members to debug and fix application issues",
+      "Tested applications on multiple devices to ensure performance and stability"
+    ]
+  }
+            ].map((exp, index) => (
+              <div key={index} className="grid md:grid-cols-12 gap-x-8 relative">
+                <div className="md:col-span-5">
+                  <div className="pl-14 md:pl-0">
+                    <div className="flex items-center gap-4 mb-3">
+                      <div className="w-4 h-4 bg-violet-500 rounded-full absolute left-4 md:left-auto"></div>
+                      <div className="font-mono text-xs text-zinc-400">{exp.period}</div>
+                    </div>
+                    
+                    <div className="text-3xl font-semibold tracking-tight">{exp.role}</div>
+                    <div className="text-violet-400 text-xl">{exp.company}</div>
+                    
+                    <div className="flex items-center gap-2 text-sm text-zinc-500 mt-6">
+                      <MapPin className="w-4 h-4" /> {exp.location}
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="md:col-span-7 mt-8 md:mt-0">
+                  <p className="text-zinc-300 text-[15.2px] leading-relaxed">{exp.description}</p>
+                  
+                  <ul className="mt-7 space-y-3">
+                    {exp.bullets.map((bullet, i) => (
+                      <li key={i} className="flex gap-4 text-sm">
+                        <span className="text-violet-400 text-xl leading-none mt-px">•</span>
+                        <span className="text-zinc-400">{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* LEARNING */}
+      <section id="learning" className="py-28 border-t border-zinc-900">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="flex flex-col lg:flex-row gap-20">
+            <div className="lg:w-5/12">
+              <div className="uppercase text-xs text-violet-400 tracking-widest mb-4">CHAPTER 05</div>
+              <h2 className="text-6xl font-semibold tracking-tight leading-none">Continuous Learning</h2>
+              <p className="mt-8 text-zinc-400">Always learning. Always improving. My journey towards automation mastery.</p>
+            </div>
+
+            <div className="lg:w-7/12 grid md:grid-cols-2 gap-6">
+              {[
+                { title: "Postman API Fundamentals", org: "Postman", year: "2023", color: "emerald" },
+                { title: "Selenium WebDriver with Java", org: "Udemy", year: "2023", color: "amber" },
+                { title: "Cypress End-to-End Testing", org: "Cypress.io", year: "2024", color: "rose" },
+                { title: "Agile Testing Practices", org: "LinkedIn Learning", year: "2022", color: "cyan" },
+                { title: "SQL for Data Analysis", org: "DataCamp", year: "2024", color: "fuchsia" }
+              ].map((cert, i) => (
+                <motion.div 
+                  key={i}
+                  whileHover={{ y: -4 }}
+                  className="bg-zinc-900 border border-zinc-800 p-8 rounded-3xl group"
+                >
+                  <Award className={`w-9 h-9 text-${cert.color}-400 mb-8`} />
+                  <div className="font-semibold text-[21px] leading-tight mb-3 group-hover:text-white transition-colors">{cert.title}</div>
+                  <div className="text-xs uppercase text-zinc-500">{cert.org}</div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* WHY HIRE ME */}
+      <section className="py-28 bg-zinc-950 border-t border-b border-zinc-900">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center mb-16">
+            <div className="mx-auto w-16 h-px bg-gradient-to-r from-transparent via-violet-500 to-transparent mb-6"></div>
+            <h2 className="text-5xl font-semibold tracking-tight">Why Work With Me?</h2>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {[
+              {
+                icon: <Bug className="w-8 h-8" />,
+                title: "Meticulous Eye for Detail",
+                desc: "I find the bugs that others miss. My rigorous testing uncovers issues before they reach production."
+              },
+              {
+                icon: <CheckCircle className="w-8 h-8" />,
+                title: "Automation Advocate",
+                desc: "Passionate about building maintainable test automation frameworks using the latest industry standards."
+              },
+              {
+                icon: <Award className="w-8 h-8" />,
+                title: "Collaborative Communicator",
+                desc: "I bridge the gap between development, design, and business stakeholders with clear reporting."
+              }
+            ].map((item, index) => (
+              <div key={index} className="bg-zinc-900 p-10 rounded-3xl group">
+                <div className="text-violet-400 mb-8 transition-transform group-hover:rotate-12">{item.icon}</div>
+                <div className="text-3xl font-semibold tracking-tight mb-5">{item.title}</div>
+                <p className="text-zinc-400">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* TESTIMONIALS */}
+      <section className="py-28 bg-zinc-900">
+        <div className="max-w-5xl mx-auto px-6">
+          <div className="text-center mb-16">
+            <div className="text-xs tracking-widest text-emerald-400 mb-3">TESTIMONIALS</div>
+            <h2 className="text-6xl font-semibold tracking-tighter">What Colleagues Say</h2>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {testimonials.map((testimonial, index) => (
+              <motion.div 
+                key={index} 
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.1 }}
+                className="bg-zinc-950 border border-zinc-800 p-9 rounded-3xl flex flex-col"
+              >
+                <div className="flex-1">
+                  <div className="italic text-zinc-300 text-[15px] leading-relaxed">“{testimonial.quote}”</div>
+                </div>
+                
+                <div className="flex items-center gap-4 mt-12">
+                  <img 
+                    src={testimonial.avatar} 
+                    alt={testimonial.name}
+                    className="w-12 h-12 rounded-2xl object-cover"
+                  />
+                  <div>
+                    <div className="font-medium">{testimonial.name}</div>
+                    <div className="text-xs text-zinc-500">{testimonial.role} @ {testimonial.company}</div>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* TOOLS */}
+      <section className="py-20 border-t border-zinc-900">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center mb-12">
+            <h3 className="text-sm tracking-[3px] text-zinc-400">TOOLS &amp; TECHNOLOGIES I USE</h3>
+          </div>
+          
+          <div className="flex flex-wrap justify-center gap-x-8 gap-y-10 opacity-75">
+            {["Selenium", "Cypress", "Postman", "JIRA", "TestRail", "BrowserStack", "Git", "Jenkins", "SQL", "Figma", "VS Code", "Chrome DevTools"].map((tool, index) => (
+              <div key={index} className="font-mono text-sm px-8 py-4 border border-white/10 hover:border-white/40 transition-all rounded-2xl flex items-center gap-3 hover:scale-105">
+                <div className="w-2 h-2 bg-cyan-400 rounded-full"></div>
+                {tool}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CONTACT */}
+      <section id="contact" className="py-28 bg-zinc-950 border-t border-zinc-800 relative">
+        <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-12 gap-x-20">
+          <div className="md:col-span-5">
+            <div className="text-xs uppercase font-medium tracking-widest mb-6">CHAPTER 06 — GET IN TOUCH</div>
+            
+            <h2 className="text-[58px] leading-none font-semibold tracking-tighter">Let's create<br />quality together.</h2>
+            
+            <p className="mt-8 text-lg text-zinc-400 pr-8">
+              Whether you're looking to hire a QA professional or need help with your testing strategy, I'm always happy to have a conversation.
+            </p>
+            
+            <div className="mt-16 space-y-8">
+              <a href="mailto:qaiser.jabbar@example.com" className="flex items-center gap-5 group">
+                <div className="w-12 h-12 flex items-center justify-center border border-zinc-700 group-hover:border-violet-400 transition-colors rounded-2xl">
+                  <Mail className="w-5 h-5" />
+                </div>
+                <div>
+                  <div className="text-xs text-zinc-500">EMAIL</div>
+                  <div className="font-medium text-lg">qaiserjabbar33@gmail.com</div>
+                </div>
+              </a>
+              
+              <a href="https://linkedin.com/in/qaiserjabbar" target="_blank" className="flex items-center gap-5 group">
+                <div className="w-12 h-12 flex items-center justify-center border border-zinc-700 group-hover:border-violet-400 transition-colors rounded-2xl">
+                  <Linkedin className="w-5 h-5" />
+                </div>
+                <div>
+                  <div className="text-xs text-zinc-500">LINKEDIN</div>
+                  <div className="font-medium text-lg">linkedin.com/in/qaiserjabbar</div>
+                </div>
+              </a>
+              
+              <div className="flex items-center gap-5">
+                <div className="w-12 h-12 flex items-center justify-center border border-zinc-700 rounded-2xl">
+                  <MapPin className="w-5 h-5" />
+                </div>
+                <div>
+                  <div className="text-xs text-zinc-500">LOCATION</div>
+                  <div className="font-medium text-lg">Faisalabad, Pakistan</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="md:col-span-7 mt-16 md:mt-0">
+            <form onSubmit={handleSubmit} className="space-y-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label className="block text-xs tracking-widest mb-3">YOUR NAME</label>
+                  <input 
+                    type="text" 
+                    name="name"
+                    value={formData.name}
+                    onChange={handleInputChange}
+                    required
+                    className="w-full bg-transparent border border-zinc-700 focus:border-violet-400 rounded-2xl px-7 py-5 outline-none transition-all text-lg placeholder:text-zinc-600" 
+                    placeholder="Qaiser Jabbar" 
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs tracking-widest mb-3">EMAIL ADDRESS</label>
+                  <input 
+                    type="email" 
+                    name="email"
+                    value={formData.email}
+                    onChange={handleInputChange}
+                    required
+                    className="w-full bg-transparent border border-zinc-700 focus:border-violet-400 rounded-2xl px-7 py-5 outline-none transition-all text-lg placeholder:text-zinc-600" 
+                    placeholder="abc@gmail.com" 
+                  />
+                </div>
+              </div>
+              
+              <div>
+                <label className="block text-xs tracking-widest mb-3">SUBJECT</label>
+                <input 
+                  type="text" 
+                  name="subject"
+                  value={formData.subject}
+                  onChange={handleInputChange}
+                  required
+                  className="w-full bg-transparent border border-zinc-700 focus:border-violet-400 rounded-2xl px-7 py-5 outline-none transition-all text-lg placeholder:text-zinc-600" 
+                  placeholder=" QA Automation Opportunity" 
+                />
+              </div>
+              
+              <div>
+                <label className="block text-xs tracking-widest mb-3">MESSAGE</label>
+                <textarea 
+                  name="message"
+                  value={formData.message}
+                  onChange={handleInputChange}
+                  required
+                  rows={7}
+                  className="w-full resize-y bg-transparent border border-zinc-700 focus:border-violet-400 rounded-3xl px-7 py-5 outline-none transition-all text-lg placeholder:text-zinc-600" 
+                  placeholder="Hi Qaiser, I came across your portfolio...">
+                </textarea>
+              </div>
+              
+              <motion.button 
+                type="submit"
+                disabled={isSubmitting}
+                whileHover={{ scale: 1.01 }}
+                whileTap={{ scale: 0.985 }}
+                className="mt-4 w-full bg-white hover:bg-zinc-100 transition-colors text-black py-6 text-lg font-semibold rounded-3xl disabled:opacity-70 flex justify-center items-center gap-3"
+              >
+                {isSubmitting ? "SENDING MESSAGE..." : "SEND MESSAGE"}
+                <Mail className="w-5 h-5" />
+              </motion.button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="bg-black py-20 text-xs border-t border-zinc-900">
+        <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-12 gap-y-16">
+          <div className="md:col-span-5">
+            <div className="flex items-center gap-3 mb-6">
+              <div className="w-6 h-6 rounded-xl bg-gradient-to-br from-violet-500 to-cyan-400 flex items-center justify-center">
+                <span className="font-bold text-white text-sm">QJ</span>
+              </div>
+              <span className="font-semibold tracking-tighter text-3xl">Qaiser Jabbar</span>
+            </div>
+            
+            <div className="max-w-xs text-zinc-500">
+              Passionate about software quality and building reliable digital products.
+            </div>
+            
+            <div className="flex gap-6 mt-12">
+              <a href="https://github.com/Qaiserjabbar" target="_blank" className="hover:text-white transition-colors"><Github /></a>
+              <a href="https://www.linkedin.com/in/qaiser-jabbar-2b89b922a/" target="_blank" className="hover:text-white transition-colors"><Linkedin /></a>
+            </div>
+          </div>
+          
+          <div className="md:col-span-3 text-sm">
+            <div className="font-mono text-[10px] tracking-widest mb-6 text-zinc-500">QUICK LINKS</div>
+            <div className="space-y-4">
+              {navLinks.map(l => (
+                <div key={l.id} onClick={() => scrollToSection(l.id)} className="cursor-pointer hover:text-violet-400 transition-colors">{l.name}</div>
+              ))}
+            </div>
+          </div>
+          
+          <div className="md:col-span-4">
+            <div className="font-mono text-[10px] tracking-widest mb-6 text-zinc-500">CURRENTLY AVAILABLE FOR</div>
+            
+            <div className="flex flex-wrap gap-3 text-sm">
+              {["Full-time QA Roles", "Freelance Testing", "Automation Consulting", "Mentorship"].map((role, idx) => (
+                <div key={idx} className="bg-zinc-900 text-zinc-400 px-5 py-2 rounded-3xl text-xs">{role}</div>
+              ))}
+            </div>
+            
+            <div className="mt-16 text-[10px] text-zinc-500">
+              © {new Date().getFullYear()} Qaiser Jabbar. Built with precision and love for quality.
+            </div>
+          </div>
+        </div>
+      </footer>
+
+      {/* Back to top */}
+      <button 
+        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        className="fixed bottom-8 right-8 z-50 bg-zinc-900 hover:bg-zinc-800 w-14 h-14 rounded-2xl flex items-center justify-center border border-zinc-700 transition-all active:scale-95 shadow-xl"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 10l7-7m0 0l7 7" />
+        </svg>
+      </button>
+    </div>
+  );
+}
+
+export default App;
