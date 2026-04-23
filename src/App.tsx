@@ -14,6 +14,7 @@ interface Project {
   achievements: string[];
   github?: string;
   demo?: string;
+  issues?: string;
   image?: string;
 }
 
@@ -29,56 +30,67 @@ interface Testimonial {
 const projects: Project[] = [
   {
     id: 1,
-    title: "E-Commerce Platform Testing",
-    description: "Comprehensive testing of a full-stack e-commerce website including checkout flow, user authentication, and payment integration.",
-    tools: ["Selenium", "Postman", "JIRA"],
-    type: "Manual & Functional Testing",
-    achievements: ["Identified 45 critical bugs", "Improved test coverage by 85%", "Created 120+ test cases"],
-    github: "#",
-    demo: "#",
-    image: "/images/project1.jpg"
+    title: "Paraphrasing.io Testing",
+    description: "Comprehensive manual and automated testing of the Paraphrasing.io AI-powered tool, ensuring high accuracy and smooth user experience.",
+    tools: ["Manual Testing", "Postman", "Selenium"],
+    type: "Web Application QA",
+    achievements: ["Tested AI content accuracy", "Validated UI/UX across devices", "Reported edge-case bugs"],
+    demo: "https://paraphrasing.io/"
   },
   {
     id: 2,
-    title: "Mobile Banking App QA",
-    description: "End-to-end testing for a fintech mobile application focusing on security, performance, and cross-device compatibility.",
-    tools: ["Appium", "Postman", "BrowserStack"],
-    type: "Mobile & API Testing",
-    achievements: ["Discovered security vulnerabilities", "Validated 50+ user flows", "Reduced crash rate by 92%"],
-    github: "#",
-    demo: "#",
-    image: "/images/project2.jpg"
+    title: "Prepostseo Tool Suite QA",
+    description: "End-to-end testing for a large suite of SEO and writing tools, focusing on functionality, performance, and cross-browser compatibility.",
+    tools: ["Cypress", "JIRA", "Exploratory Testing"],
+    type: "Functional & Performance Phase",
+    achievements: ["Validated 20+ specialized SEO tools", "Improved responsive design issues", "Ensured reliable data output"],
+    demo: "https://www.prepostseo.com/",
+    issues: "https://docs.google.com/document/d/1T4KG9fhVOi6Wjtc_fmQoXdkJ3Q0vg3QM/edit#heading=h.6epavuv64o5m"
   },
   {
     id: 3,
-    title: "REST API Automation Suite",
-    description: "Developed automated test suite for a microservices architecture using Postman and custom JavaScript frameworks.",
-    tools: ["Postman", "JavaScript", "Newman"],
-    type: "API Testing & Automation",
-    achievements: ["Automated 85 API endpoints", "Created CI/CD testing pipeline", "Reduced testing time by 70%"],
-    github: "#",
-    image: "/images/project3.jpg"
+    title: "ImageToText.io Validation",
+    description: "Quality assurance of an OCR-based web application. Tested image processing speed, text extraction accuracy, and supported file formats.",
+    tools: ["API Testing", "Postman", "Manual Testing"],
+    type: "OCR & AI Validation",
+    achievements: ["Tested multilingual OCR features", "Verified various image formats", "Checked API rate limits"],
+    demo: "https://www.imagetotext.io/"
   },
   {
     id: 4,
-    title: "SaaS Product Regression Testing",
-    description: "Ongoing regression and smoke testing for a B2B SaaS platform with weekly releases.",
-    tools: ["Cypress", "TestRail", "JIRA"],
-    type: "Automation & Regression",
-    achievements: ["Maintained 98% pass rate", "Automated 200+ test scenarios", "Collaborated with 12 developers"],
-    github: "#",
-    demo: "#",
-    image: "/images/project4.jpg"
+    title: "DA PA Checker Testing",
+    description: "Verification of Domain Authority and Page Authority checking metrics. Tested bulk URL processing and metric accuracy against external APIs.",
+    tools: ["Postman", "BrowserStack", "Functional Testing"],
+    type: "API & Data Accuracy",
+    achievements: ["Tested bulk input limits", "Validated concurrent requests", "Ensured correct metric displaying"],
+    demo: "https://www.dapachecker.org/"
   },
   {
     id: 5,
-    title: "AI Chatbot Quality Assurance",
-    description: "Testing and validation of an LLM-powered customer support chatbot including accuracy, response time and edge cases.",
-    tools: ["Python", "Postman", "Custom Scripts"],
-    type: "AI/LLM Testing",
-    achievements: ["Tested 1000+ conversation paths", "Achieved 96% response accuracy", "Documented 50+ failure modes"],
-    github: "#",
-    image: "/images/project5.jpg"
+    title: "Summarizer QA Verification",
+    description: "Tested AI-based text summarization algorithms. Ensured grammatical correctness, context preservation, and smooth UI flow.",
+    tools: ["Manual Testing", "Postman", "Exploratory Testing"],
+    type: "AI/NLP Validation",
+    achievements: ["Tested multi-language summarization", "Validated word count accuracy", "Enhanced tool usability"],
+    demo: "https://www.summarizer.org/"
+  },
+  {
+    id: 6,
+    title: "Reescribirtextos Validation",
+    description: "Comprehensive testing of a Spanish text rewriting tool. Focused on language accuracy, character limits, and responsive design.",
+    tools: ["Localization Testing", "Selenium", "JIRA"],
+    type: "Localization & Functional",
+    achievements: ["Validated Spanish grammar rules", "Ensured cross-browser support", "Tested varied text lengths"],
+    demo: "https://www.reescribirtextos.net/"
+  },
+  {
+    id: 7,
+    title: "Invisible Character Utility",
+    description: "QA for a specialized utility tool generating blank/invisible characters. Tested copy-to-clipboard functionality across different OS/Browsers.",
+    tools: ["Manual QA", "BrowserStack", "Functional Testing"],
+    type: "Utility Web App QA",
+    achievements: ["Cross-platform clipboard testing", "Validated character rendering", "Ensured mobile responsiveness"],
+    demo: "https://www.invisible-character.net/"
   }
 ];
 
@@ -349,15 +361,15 @@ function App() {
             {/* Stats */}
             <div className="mt-16 grid grid-cols-3 gap-8">
               <div>
-                <AnimatedCounter end={87} suffix="+" className="text-5xl font-semibold text-violet-400" />
+                <AnimatedCounter end={2000} suffix="+" className="text-5xl font-semibold text-violet-400" />
                 <div className="text-sm text-zinc-500 mt-1 tracking-widest">BUGS FOUND</div>
               </div>
               <div>
-                <AnimatedCounter end={42} suffix="+" className="text-5xl font-semibold text-violet-400" />
+                <AnimatedCounter end={100} suffix="+" className="text-5xl font-semibold text-violet-400" />
                 <div className="text-sm text-zinc-500 mt-1 tracking-widest">TEST CASES</div>
               </div>
               <div>
-                <AnimatedCounter end={14} suffix="+" className="text-5xl font-semibold text-violet-400" />
+                <AnimatedCounter end={50} suffix="+" className="text-5xl font-semibold text-violet-400" />
                 <div className="text-sm text-zinc-500 mt-1 tracking-widest">PROJECTS</div>
               </div>
             </div>
@@ -564,7 +576,7 @@ function App() {
                     </ul>
                   </div>
                   
-                  <div className="flex gap-3 mt-auto pt-8">
+                  <div className="flex flex-wrap gap-3 mt-auto pt-8">
                     {project.github && (
                       <a href={project.github} target="_blank" className="flex-1 flex items-center justify-center gap-2 border border-white/20 hover:bg-white/5 py-3 rounded-2xl text-xs transition-colors">
                         <Github className="w-3.5 h-3.5" /> CODE
@@ -573,6 +585,11 @@ function App() {
                     {project.demo && (
                       <a href={project.demo} target="_blank" className="flex-1 flex items-center justify-center gap-2 bg-white text-black py-3 rounded-2xl text-xs font-semibold">
                         VIEW REPORT <ExternalLink className="w-3 h-3" />
+                      </a>
+                    )}
+                    {project.issues && (
+                      <a href={project.issues} target="_blank" className="flex-1 min-w-[120px] flex items-center justify-center gap-2 bg-rose-500/10 text-rose-400 border border-rose-500/30 hover:bg-rose-500/20 py-3 rounded-2xl text-xs font-semibold transition-colors">
+                        <Bug className="w-3 h-3" /> VIEW ISSUES
                       </a>
                     )}
                   </div>
