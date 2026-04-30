@@ -29,13 +29,24 @@ interface Testimonial {
 
 const projects: Project[] = [
   {
+    id: 8,
+    title: "Chunk n Cheese QA",
+    description: "End-to-end functional testing of the Chunk n Cheese e-commerce platform. Conducted comprehensive UI/UX validation and rigorous API testing using Postman.",
+    tools: ["Postman", "Manual Testing", "API Testing"],
+    type: "E-Commerce QA",
+    achievements: ["Tested complete checkout & payment flows", "Verified backend APIs with Postman", "Ensured cross-device compatibility"],
+    demo: "https://www.chunkncheese.pk",
+    image: "/images/project3.jpg"
+  },
+  {
     id: 1,
     title: "Paraphrasing.io Testing",
     description: "Comprehensive manual and automated testing of the Paraphrasing.io AI-powered tool, ensuring high accuracy and smooth user experience.",
     tools: ["Manual Testing", "Postman", "Selenium"],
     type: "Web Application QA",
     achievements: ["Tested AI content accuracy", "Validated UI/UX across devices", "Reported edge-case bugs"],
-    demo: "https://paraphrasing.io/"
+    demo: "https://paraphrasing.io/",
+    image: "/images/project1.jpg"
   },
   {
     id: 2,
@@ -45,7 +56,8 @@ const projects: Project[] = [
     type: "Functional & Performance Phase",
     achievements: ["Validated 20+ specialized SEO tools", "Improved responsive design issues", "Ensured reliable data output"],
     demo: "https://www.prepostseo.com/",
-    issues: "https://docs.google.com/document/d/1T4KG9fhVOi6Wjtc_fmQoXdkJ3Q0vg3QM/edit#heading=h.6epavuv64o5m"
+    issues: "https://docs.google.com/document/d/1T4KG9fhVOi6Wjtc_fmQoXdkJ3Q0vg3QM/edit#heading=h.6epavuv64o5m",
+    image: "/images/project2.jpg"
   },
   {
     id: 3,
@@ -54,7 +66,8 @@ const projects: Project[] = [
     tools: ["API Testing", "Postman", "Manual Testing"],
     type: "OCR & AI Validation",
     achievements: ["Tested multilingual OCR features", "Verified various image formats", "Checked API rate limits"],
-    demo: "https://www.imagetotext.io/"
+    demo: "https://www.imagetotext.io/",
+    image: "/images/project3.jpg"
   },
   {
     id: 4,
@@ -63,7 +76,8 @@ const projects: Project[] = [
     tools: ["Postman", "BrowserStack", "Functional Testing"],
     type: "API & Data Accuracy",
     achievements: ["Tested bulk input limits", "Validated concurrent requests", "Ensured correct metric displaying"],
-    demo: "https://www.dapachecker.org/"
+    demo: "https://www.dapachecker.org/",
+    image: "/images/project4.jpg"
   },
   {
     id: 5,
@@ -72,7 +86,8 @@ const projects: Project[] = [
     tools: ["Manual Testing", "Postman", "Exploratory Testing"],
     type: "AI/NLP Validation",
     achievements: ["Tested multi-language summarization", "Validated word count accuracy", "Enhanced tool usability"],
-    demo: "https://www.summarizer.org/"
+    demo: "https://www.summarizer.org/",
+    image: "/images/project5.jpg"
   },
   {
     id: 6,
@@ -81,7 +96,8 @@ const projects: Project[] = [
     tools: ["Localization Testing", "Selenium", "JIRA"],
     type: "Localization & Functional",
     achievements: ["Validated Spanish grammar rules", "Ensured cross-browser support", "Tested varied text lengths"],
-    demo: "https://www.reescribirtextos.net/"
+    demo: "https://www.reescribirtextos.net/",
+    image: "/images/project1.jpg"
   },
   {
     id: 7,
@@ -90,7 +106,8 @@ const projects: Project[] = [
     tools: ["Manual QA", "BrowserStack", "Functional Testing"],
     type: "Utility Web App QA",
     achievements: ["Cross-platform clipboard testing", "Validated character rendering", "Ensured mobile responsiveness"],
-    demo: "https://www.invisible-character.net/"
+    demo: "https://www.invisible-character.net/",
+    image: "/images/project2.jpg"
   }
 ];
 
@@ -225,15 +242,21 @@ function App() {
       {/* Navbar */}
       <nav className="fixed top-0 left-0 right-0 z-50 bg-zinc-950/90 backdrop-blur-lg border-b border-zinc-800">
         <div className="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-500 to-cyan-400 flex items-center justify-center">
-              <span className="text-white font-bold text-xl">QJ</span>
+          <button 
+            onClick={() => {
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+              setIsMenuOpen(false);
+            }}
+            className="flex items-center gap-2 md:gap-3 text-left hover:opacity-80 transition-opacity"
+          >
+            <div className="w-8 h-8 md:w-9 md:h-9 rounded-xl bg-gradient-to-br from-violet-500 to-cyan-400 flex items-center justify-center shrink-0">
+              <span className="text-white font-bold text-lg md:text-xl">QJ</span>
             </div>
             <div>
-              <div className="font-semibold text-2xl tracking-tighter">Qaiser Jabbar</div>
-              <div className="text-[10px] text-zinc-500 -mt-1">SQA ENGINEER</div>
+              <div className="font-semibold text-lg md:text-2xl tracking-tighter whitespace-nowrap">Qaiser Jabbar</div>
+              <div className="text-[10px] text-zinc-500 -mt-1 hidden sm:block">SQA ENGINEER</div>
             </div>
-          </div>
+          </button>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-10 text-sm uppercase tracking-widest">
@@ -248,7 +271,7 @@ function App() {
             ))}
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 md:gap-4">
             <motion.a 
               href="https://www.linkedin.com/in/qaiser-jabbar-2b89b922a" 
               target="_blank"
@@ -261,15 +284,16 @@ function App() {
             
             <button 
               onClick={() => scrollToSection('contact')}
-              className="px-6 py-2.5 bg-white text-black rounded-full text-sm font-semibold hover:bg-zinc-200 transition-all flex items-center gap-2"
+              className="px-4 py-2 md:px-6 md:py-2.5 bg-white text-black rounded-full text-xs md:text-sm font-semibold hover:bg-zinc-200 transition-all flex items-center gap-2 whitespace-nowrap"
             >
-              <Mail className="w-4 h-4" />
-              HIRE ME
+              <Mail className="w-3 h-3 md:w-4 md:h-4" />
+              <span className="hidden sm:inline">HIRE ME</span>
+              <span className="sm:hidden">HIRE</span>
             </button>
 
             <button 
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="md:hidden p-2"
+              className="md:hidden p-1 md:p-2 ml-1"
             >
               {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
@@ -483,30 +507,47 @@ function App() {
             </div>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-x-16 gap-y-12">
-            {skills.map((skill, index) => (
-              <motion.div 
-                key={skill.name}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.03 }}
-                className="group"
-              >
-                <div className="flex justify-between items-baseline mb-3">
-                  <div className="font-medium text-lg">{skill.name}</div>
-                  <div className="text-xs font-mono text-zinc-500 tabular-nums">{skill.level}%</div>
-                </div>
+          <div className="relative w-full max-w-[800px] aspect-square mx-auto mt-20 flex items-center justify-center overflow-hidden md:overflow-visible py-20">
+            {/* Center Hub */}
+            <div className="w-32 h-32 md:w-40 md:h-40 rounded-full bg-zinc-950 border border-zinc-800 flex items-center justify-center z-10 shadow-[0_0_80px_rgba(139,92,246,0.15)] relative">
+              <div className="w-24 h-24 md:w-32 md:h-32 rounded-full bg-gradient-to-br from-violet-500 to-cyan-400 flex items-center justify-center text-center p-4">
+                <span className="text-white font-bold text-lg md:text-xl leading-tight tracking-tight">Tools &<br/>Tech</span>
+              </div>
+            </div>
+
+            {/* Orbit Tracks */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/5 border-dashed pointer-events-none" style={{ width: "clamp(280px, 50vw, 400px)", height: "clamp(280px, 50vw, 400px)" }}></div>
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/5 border-dashed pointer-events-none" style={{ width: "clamp(420px, 76vw, 640px)", height: "clamp(420px, 76vw, 640px)" }}></div>
+
+            {/* Orbiting Container */}
+            <div className="absolute inset-0 animate-spin-slow pointer-events-none">
+              {skills.map((skill, index) => {
+                const angle = (index / skills.length) * 360;
+                const isInner = index % 2 === 0;
+                const radiusStyle = isInner 
+                  ? "clamp(140px, 25vw, 200px)"
+                  : "clamp(210px, 38vw, 320px)";
                 
-                <div className="h-1.5 bg-zinc-800 rounded-full overflow-hidden">
-                  <motion.div 
-                    className="h-full bg-gradient-to-r from-violet-500 to-cyan-400 rounded-full"
-                    initial={{ width: 0 }}
-                    whileInView={{ width: `${skill.level}%` }}
-                    transition={{ duration: 1.2, ease: "easeOut" }}
-                  />
-                </div>
-              </motion.div>
-            ))}
+                return (
+                  <div 
+                    key={skill.name}
+                    className="absolute top-1/2 left-1/2 origin-center"
+                    style={{
+                      transform: `translate(-50%, -50%) rotate(${angle}deg) translateY(calc(-1 * ${radiusStyle}))`,
+                    }}
+                  >
+                    <div className="animate-spin-reverse-slow">
+                      <div style={{ transform: `rotate(-${angle}deg)` }}>
+                        <div className="pointer-events-auto px-4 py-2 md:px-5 md:py-2.5 bg-zinc-950 border border-zinc-800 rounded-full whitespace-nowrap text-xs md:text-sm text-zinc-300 shadow-xl hover:border-violet-500 hover:text-white transition-all cursor-default hover:scale-110 flex items-center gap-2 group">
+                          {skill.name}
+                          <span className="text-violet-400 font-mono text-[10px] md:text-xs group-hover:text-white">{skill.level}%</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
           </div>
         </div>
       </section>
@@ -527,69 +568,72 @@ function App() {
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: Math.min(index * 0.06, 0.4) }}
-                className="group bg-zinc-900 border border-zinc-800 rounded-3xl overflow-hidden hover:border-violet-500/50 transition-all duration-500 flex flex-col h-full"
+                className="group relative bg-zinc-900/40 backdrop-blur-xl border border-zinc-800/60 rounded-[2rem] overflow-hidden hover:border-violet-500/40 hover:-translate-y-2 transition-all duration-500 flex flex-col h-full hover:shadow-[0_20px_40px_-15px_rgba(139,92,246,0.15)]"
               >
-                <div className="h-56 bg-zinc-800 relative overflow-hidden">
+                {/* Image Section */}
+                <div className="h-64 relative overflow-hidden rounded-t-[2rem]">
                   {project.image ? (
                     <img 
                       src={project.image} 
                       alt={project.title}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                     />
                   ) : (
-                    <>
-                      <div className="absolute inset-0 bg-[linear-gradient(45deg,#27272a_25%,transparent_25%,transparent_75%,#27272a_75%)] bg-[length:40px_40px] opacity-40"></div>
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        <div className="text-[140px] font-black text-white/5 group-hover:text-white/10 transition-colors">Q{project.id}</div>
-                      </div>
-                    </>
+                    <div className="w-full h-full bg-zinc-800"></div>
                   )}
+                  {/* Smooth blend overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#18181b] via-[#18181b]/20 to-transparent opacity-80"></div>
                   
-                  <div className="absolute top-6 right-6 px-4 py-1 bg-black/70 text-[10px] font-mono tracking-widest rounded-full backdrop-blur-md">
-                    {project.type.split(' ')[0]}
+                  {/* Floating Tag */}
+                  <div className="absolute top-5 left-5">
+                    <div className="px-4 py-1.5 bg-black/40 backdrop-blur-md border border-white/10 text-[10px] font-bold tracking-widest uppercase rounded-full text-white shadow-xl">
+                      {project.type.split(' ')[0]}
+                    </div>
                   </div>
                 </div>
 
-                <div className="p-8 flex flex-col flex-1">
-                  <h3 className="font-semibold text-2xl mb-4 group-hover:text-violet-300 transition-colors">{project.title}</h3>
+                {/* Content Section */}
+                <div className="p-8 pt-2 flex flex-col flex-1 relative z-10">
+                  <h3 className="font-bold text-2xl mb-3 text-white group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-violet-400 group-hover:to-cyan-400 transition-all duration-300">
+                    {project.title}
+                  </h3>
                   
-                  <p className="text-zinc-400 text-[15px] leading-relaxed mb-7 flex-1">
+                  <p className="text-zinc-400 text-sm leading-relaxed mb-6 flex-1">
                     {project.description}
                   </p>
                   
                   <div className="flex flex-wrap gap-2 mb-8">
                     {project.tools.map(tool => (
-                      <span key={tool} className="text-[10px] px-4 py-1 border border-zinc-700 rounded-full text-zinc-400">
+                      <span key={tool} className="text-[11px] px-3 py-1.5 bg-zinc-800/50 border border-zinc-700/50 rounded-lg text-zinc-300 group-hover:border-violet-500/30 transition-colors">
                         {tool}
                       </span>
                     ))}
                   </div>
                   
-                  <div className="pt-6 border-t border-zinc-800 text-sm">
-                    <div className="font-mono text-xs text-emerald-400 mb-4">KEY ACHIEVEMENTS</div>
-                    <ul className="space-y-2 text-xs text-zinc-400">
-                      {project.achievements.map((achievement, i) => (
-                        <li key={i} className="flex gap-2">
-                          <span className="text-emerald-400">↳</span> {achievement}
-                        </li>
-                      ))}
-                    </ul>
+                  <div className="space-y-3 mb-8 bg-zinc-950/30 p-5 rounded-2xl border border-zinc-800/50">
+                    <div className="font-mono text-[10px] text-emerald-400 tracking-widest mb-3 uppercase">Key Achievements</div>
+                    {project.achievements.map((achievement, i) => (
+                      <div key={i} className="flex items-start gap-3 text-xs text-zinc-300">
+                        <div className="w-1.5 h-1.5 rounded-full bg-gradient-to-r from-emerald-400 to-cyan-400 mt-1 shrink-0 shadow-[0_0_8px_rgba(52,211,153,0.5)]"></div>
+                        <span className="leading-snug">{achievement}</span>
+                      </div>
+                    ))}
                   </div>
                   
-                  <div className="flex flex-wrap gap-3 mt-auto pt-8">
+                  <div className="flex flex-wrap gap-3 mt-auto pt-4 border-t border-zinc-800/50">
                     {project.github && (
-                      <a href={project.github} target="_blank" className="flex-1 flex items-center justify-center gap-2 border border-white/20 hover:bg-white/5 py-3 rounded-2xl text-xs transition-colors">
+                      <a href={project.github} target="_blank" className="flex-1 flex items-center justify-center gap-2 bg-zinc-800/50 hover:bg-zinc-700 text-white py-3 rounded-xl text-xs font-semibold transition-all">
                         <Github className="w-3.5 h-3.5" /> CODE
                       </a>
                     )}
                     {project.demo && (
-                      <a href={project.demo} target="_blank" className="flex-1 flex items-center justify-center gap-2 bg-white text-black py-3 rounded-2xl text-xs font-semibold">
-                        VIEW REPORT <ExternalLink className="w-3 h-3" />
+                      <a href={project.demo} target="_blank" className="flex-1 flex items-center justify-center gap-2 bg-gradient-to-r from-violet-600 to-violet-500 hover:from-violet-500 hover:to-violet-400 text-white py-3 rounded-xl text-xs font-semibold shadow-lg shadow-violet-500/25 transition-all hover:-translate-y-0.5">
+                        VIEW REPORT <ExternalLink className="w-3.5 h-3.5" />
                       </a>
                     )}
                     {project.issues && (
-                      <a href={project.issues} target="_blank" className="flex-1 min-w-[120px] flex items-center justify-center gap-2 bg-rose-500/10 text-rose-400 border border-rose-500/30 hover:bg-rose-500/20 py-3 rounded-2xl text-xs font-semibold transition-colors">
-                        <Bug className="w-3 h-3" /> VIEW ISSUES
+                      <a href={project.issues} target="_blank" className="flex-1 min-w-[120px] flex items-center justify-center gap-2 bg-rose-500/10 text-rose-400 hover:bg-rose-500/20 py-3 rounded-xl text-xs font-semibold transition-colors border border-rose-500/20">
+                        <Bug className="w-3.5 h-3.5" /> ISSUES
                       </a>
                     )}
                   </div>
