@@ -17,4 +17,19 @@
   .animate-spin-reverse-slow {
     animation: spin-reverse 60s linear infinite;
   }
+
+  @keyframes marquee-ltr {
+    0% { transform: translateX(-50%); }
+    100% { transform: translateX(0%); }
+  }
+
+  .animate-marquee-ltr {
+    display: flex;
+    width: max-content;
+    animation: marquee-ltr 25s linear infinite;
+  }
+
+  .animate-marquee-ltr:hover {
+    animation-play-state: paused;
+  }
 }

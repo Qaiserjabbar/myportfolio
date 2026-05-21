@@ -1,8 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import {
-  Menu, X, Download, ExternalLink, Github, Linkedin, Mail,
-  MapPin, Award, Bug, CheckCircle
+  Menu, X, ExternalLink, Github, Linkedin, Mail,
+  MapPin, Award, Bug, CheckCircle, MessageSquare, Users, Lightbulb,
+  Clock, Send, Layers, FileText, Eye, Brain
 } from 'lucide-react';
 
 interface Project {
@@ -155,6 +156,19 @@ const skills = [
   { name: "Agile/Scrum", level: 88 },
 ];
 
+const otherSkills = [
+  { name: "Communication Skills", icon: MessageSquare },
+  { name: "Team Collaboration", icon: Users },
+  { name: "Problem Solving", icon: Lightbulb },
+  { name: "Time Management", icon: Clock },
+  { name: "Bug Reporting", icon: Bug },
+  { name: "API Testing", icon: Send },
+  { name: "Agile/Scrum", icon: Layers },
+  { name: "Documentation", icon: FileText },
+  { name: "Attention to Detail", icon: Eye },
+  { name: "Critical Thinking", icon: Brain }
+];
+
 function AnimatedCounter({ end, suffix = "", className = "" }: { end: number; suffix?: string; className?: string }) {
   const [count, setCount] = useState(0);
   const ref = useRef<HTMLDivElement>(null);
@@ -233,6 +247,7 @@ function App() {
     { name: 'About', id: 'about' },
     { name: 'Skills', id: 'skills' },
     { name: 'Projects', id: 'projects' },
+    { name: 'FYP', id: 'fyp' },
     { name: 'Experience', id: 'experience' },
     { name: 'Learning', id: 'learning' },
     { name: 'Contact', id: 'contact' }
@@ -255,7 +270,7 @@ function App() {
             </div>
             <div>
               <div className="font-semibold text-lg md:text-2xl tracking-tighter whitespace-nowrap">Qaiser Jabbar</div>
-              <div className="text-[10px] text-zinc-500 -mt-1 hidden sm:block">SQA ENGINEER</div>
+              {/* <div className="text-[10px] text-zinc-500 -mt-1 hidden sm:block">SQA ENGINEER</div> */}
             </div>
           </button>
 
@@ -343,22 +358,23 @@ function App() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
             >
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-sm mb-6 mt-8">
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm mb-2 mt-8">
                 <div className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
                 AVAILABLE FOR OPPORTUNITIES
               </div>
 
-              <h1 className="text-7xl md:text-[92px] font-semibold tracking-tighter leading-none mb-4">
-                QAISER<br />JABBAR
+              <h1 className="text-7xl md:text-[80px] font-semibold tracking-tighter leading-none mb-4">
+                QAISER JABBAR
               </h1>
 
               <div className="text-2xl md:text-4xl text-violet-400 tracking-tight mb-6">
-                Software Quality Assurance Engineer
+                SQA Engineer & Automation Enthusiast
               </div>
 
-              <p className="max-w-lg text-xl text-zinc-400 mb-12">
-                Ensuring pixel-perfect quality through meticulous testing,
-                automation excellence, and a passion for flawless software.
+              <p className="max-w-lg text-xl text-zinc-400 mb-4">
+                Passionate SQA Engineer and automation enthusiast dedicated to ensuring
+                pixel-perfect quality in software through meticulous testing and
+                innovative automation solutions.
               </p>
 
               <div className="flex flex-wrap gap-4">
@@ -384,7 +400,7 @@ function App() {
             </motion.div>
 
             {/* Stats */}
-            <div className="mt-16 grid grid-cols-3 gap-8">
+            <div className="mt-6 grid grid-cols-3 gap-8">
               <div>
                 <AnimatedCounter end={2000} suffix="+" className="text-5xl font-semibold text-violet-400" />
                 <div className="text-sm text-zinc-500 mt-1 tracking-widest">BUGS FOUND</div>
@@ -408,7 +424,7 @@ function App() {
               transition={{ duration: 1, delay: 0.3 }}
               className="relative"
             >
-              <div className="w-80 h-80 md:w-[420px] md:h-[420px] rounded-[4rem] overflow-hidden border-4 border-white/10 shadow-2xl">
+              <div className="w-72 h-72 md:w-[376px] md:h-[376px] rounded-[4rem] overflow-hidden border-4 border-white/10 shadow-2xl">
                 <img
                   src="/images/profile.jpg"
                   alt="Qaiser Jabbar"
@@ -423,7 +439,7 @@ function App() {
           </div>
         </div>
 
-        <div className="absolute bottom-12 left-1/2 flex flex-col items-center gap-2 text-xs tracking-[3px] opacity-60">
+        <div className="absolute bottom-2 left-1/2 flex flex-col items-center gap-2 text-xs tracking-[3px] opacity-60">
           SCROLL TO EXPLORE
           <div className="w-px h-12 bg-gradient-to-b from-transparent via-white to-transparent"></div>
         </div>
@@ -484,8 +500,8 @@ function App() {
                       <div className="text-xs text-zinc-500">National University of Modern Languages (NUML) • 2022 — 2026</div>
                     </div>
                     <div className="text-sm opacity-70">
-                      ISTQB Certified Tester<br />
-                      Advanced Selenium Practitioner
+                      {/* ISTQB Certified Tester<br />
+                      Advanced Selenium Practitioner */}
                     </div>
                   </div>
                 </div>
@@ -553,6 +569,43 @@ function App() {
         </div>
       </section>
 
+      {/* OTHER SKILLS */}
+      <section id="other-skills" className="py-24 bg-zinc-950 border-t border-zinc-900">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="flex justify-between items-end mb-16">
+            <div>
+              <div className="text-xs uppercase tracking-widest text-violet-400">ADDITIONAL SKILLS</div>
+              <h2 className="text-5xl md:text-6xl font-semibold tracking-tighter">Other Skills</h2>
+            </div>
+            <div className="hidden md:block text-right max-w-xs text-sm text-zinc-400">
+              Professional attributes and secondary capabilities that support my core quality engineering role.
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+            {otherSkills.map((skill, index) => {
+              const Icon = skill.icon;
+              return (
+                <motion.div
+                  key={skill.name}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.05, duration: 0.4 }}
+                  whileHover={{ scale: 1.05 }}
+                  className="px-6 py-5 bg-zinc-900/40 backdrop-blur-xl border border-zinc-800/80 rounded-2xl flex flex-col items-center justify-center text-center gap-3 text-zinc-300 hover:border-violet-500 hover:text-white transition-all cursor-default group hover:shadow-[0_10px_30px_-10px_rgba(139,92,246,0.2)]"
+                >
+                  <div className="w-12 h-12 rounded-xl bg-zinc-950 border border-zinc-800 flex items-center justify-center group-hover:border-violet-500/50 group-hover:bg-violet-500/10 transition-colors">
+                    <Icon className="w-6 h-6 text-violet-400 group-hover:text-cyan-400 transition-colors" />
+                  </div>
+                  <span className="font-medium text-sm md:text-base leading-tight">{skill.name}</span>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
       {/* PROJECTS */}
       <section id="projects" className="py-28 border-t border-zinc-900">
         <div className="max-w-7xl mx-auto px-6">
@@ -615,6 +668,158 @@ function App() {
                 </div>
               </motion.div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FYP (FINAL YEAR PROJECT) */}
+      <section id="fyp" className="py-28 bg-zinc-900 border-t border-zinc-800">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="flex flex-col lg:flex-row gap-16 items-center">
+            
+            {/* Left Content Column */}
+            <div className="lg:w-1/2 space-y-8 text-left">
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6 }}
+              >
+                <div className="text-xs uppercase tracking-widest text-violet-400 mb-3">ACADEMIC MILESTONE — BS SE</div>
+                <h2 className="text-5xl md:text-6xl font-semibold tracking-tighter leading-tight mb-4">
+                  Final Year Project (FYP)
+                </h2>
+                <div className="text-2xl text-cyan-400 font-medium mb-6">
+                  Vango Application
+                </div>
+                <p className="text-zinc-400 text-lg leading-relaxed">
+                  An advanced mobile and web-based logistics ecosystem designed to streamline transportation and dispatching operations. Features real-time route optimization, live geolocation driver-tracking, and an automated verification dashboard to guarantee seamless business pipelines.
+                </p>
+              </motion.div>
+
+              {/* My Role */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.1 }}
+                className="bg-zinc-950/50 backdrop-blur-md border border-zinc-800 p-6 rounded-2xl"
+              >
+                <div className="text-xs uppercase text-zinc-500 font-mono mb-2">MY ROLE IN THE PROJECT</div>
+                <div className="font-semibold text-lg text-white mb-2">Lead SQA & Automation Architect</div>
+                <p className="text-zinc-400 text-sm">
+                  Responsible for designing the automation pipelines, constructing LLM prompt workflows for script generation (Cypress/Postman/Selenium), and integrating automated bug logging with Jira APIs.
+                </p>
+              </motion.div>
+
+              {/* Features */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.2 }}
+                className="space-y-4"
+              >
+                <div className="text-xs uppercase text-zinc-500 font-mono">KEY FEATURES</div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {[
+                    { title: "Real-Time Tracking", desc: "Live vehicle geolocation updates and route diagnostics." },
+                    { title: "Smart Dispatching", desc: "Dynamic dispatches assignment using optimal heuristics routing." },
+                    { title: "Automated QA Verification", desc: "Integrated end-to-end regression tests assuring system stability." },
+                    { title: "CI/CD Deployment", desc: "Automated build and test suites validating code check-ins." }
+                  ].map((feat, idx) => (
+                    <div key={idx} className="flex gap-3 text-left">
+                      <CheckCircle className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+                      <div>
+                        <div className="font-semibold text-white text-sm">{feat.title}</div>
+                        <div className="text-zinc-400 text-xs mt-0.5">{feat.desc}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+
+              {/* Technologies */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.3 }}
+                className="space-y-3"
+              >
+                <div className="text-xs uppercase text-zinc-500 font-mono">TECHNOLOGIES USED</div>
+                <div className="flex flex-wrap gap-2">
+                  {["React", "FastAPI", "Python", "Cypress", "OpenAI API", "PostgreSQL", "Docker", "Jira API"].map(tech => (
+                    <span key={tech} className="text-xs px-3 py-1.5 bg-zinc-950 border border-zinc-800 rounded-lg text-zinc-400">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </motion.div>
+
+              {/* Buttons */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.4 }}
+                className="flex flex-wrap gap-4 pt-4"
+              >
+                <a
+                  href="https://github.com/Qaiserjabbar/Vango-Application"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="px-6 py-3.5 bg-white text-black font-semibold rounded-2xl flex items-center gap-2 hover:bg-zinc-200 transition-colors"
+                >
+                  <Github className="w-4 h-4" />
+                  Codebase Repository
+                </a>
+                <a
+                  href="#fyp"
+                  className="px-6 py-3.5 border border-zinc-700 hover:border-violet-500 text-zinc-300 hover:text-white font-medium rounded-2xl flex items-center gap-2 transition-all hover:bg-violet-500/10"
+                >
+                  <ExternalLink className="w-4 h-4" />
+                  Live Preview
+                </a>
+              </motion.div>
+
+            </div>
+
+            {/* Right Interactive Preview Column */}
+            <div className="lg:w-1/2 w-full">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8 }}
+                className="relative group rounded-[2.5rem] overflow-hidden border border-zinc-800/80 bg-zinc-950/40 p-4 backdrop-blur-xl hover:border-violet-500/50 hover:shadow-[0_20px_50px_rgba(139,92,246,0.15)] transition-all duration-500"
+              >
+                {/* Simulated Glassmorphism Browser Header */}
+                <div className="flex items-center justify-between px-4 pb-4 border-b border-zinc-900">
+                  <div className="flex items-center gap-2">
+                    <div className="w-3 h-3 rounded-full bg-rose-500/80"></div>
+                    <div className="w-3 h-3 rounded-full bg-amber-500/80"></div>
+                    <div className="w-3 h-3 rounded-full bg-emerald-500/80"></div>
+                  </div>
+                  <div className="text-zinc-500 text-xs font-mono bg-zinc-950/80 px-4 py-1 rounded-full border border-zinc-900">
+                    fyp.vango-app.com/dashboard
+                  </div>
+                  <div className="w-8"></div>
+                </div>
+
+                {/* Dashboard Image Preview */}
+                <div className="relative mt-4 aspect-video rounded-2xl overflow-hidden bg-zinc-900 border border-zinc-800">
+                  <img
+                    src="/images/fyp_preview.png"
+                    alt="Vango Application Dashboard Preview"
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  {/* Glowing Overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/80 via-transparent to-transparent"></div>
+                </div>
+              </motion.div>
+            </div>
+
           </div>
         </div>
       </section>
@@ -826,16 +1031,30 @@ function App() {
       </section>
 
       {/* TOOLS */}
-      <section className="py-20 border-t border-zinc-900">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-12">
+      <section className="py-20 border-t border-zinc-900 overflow-hidden">
+        <div className="max-w-7xl mx-auto px-6 mb-12">
+          <div className="text-center">
             <h3 className="text-sm tracking-[3px] text-zinc-400">TOOLS &amp; TECHNOLOGIES I USE</h3>
           </div>
+        </div>
 
-          <div className="flex flex-wrap justify-center gap-x-8 gap-y-10 opacity-75">
-            {["Selenium", "Cypress", "Postman", "JIRA", "TestRail", "BrowserStack", "Git", "Jenkins", "SQL", "Figma", "VS Code", "Chrome DevTools"].map((tool, index) => (
-              <div key={index} className="font-mono text-sm px-8 py-4 border border-white/10 hover:border-white/40 transition-all rounded-2xl flex items-center gap-3 hover:scale-105">
-                <div className="w-2 h-2 bg-cyan-400 rounded-full"></div>
+        {/* Infinite Scrolling Marquee Container */}
+        <div className="relative w-full overflow-hidden py-4 bg-zinc-950/20 backdrop-blur-sm">
+          {/* Edge fades */}
+          <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-zinc-950 to-transparent z-10 pointer-events-none"></div>
+          <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-zinc-950 to-transparent z-10 pointer-events-none"></div>
+
+          <div className="flex animate-marquee-ltr gap-8 w-max">
+            {/* Duplicated list of tools to create seamless infinite scroll */}
+            {[
+              "Selenium", "Cypress", "Postman", "JIRA", "TestRail", "BrowserStack", "Git", "Jenkins", "SQL", "Figma", "VS Code", "Chrome DevTools",
+              "Selenium", "Cypress", "Postman", "JIRA", "TestRail", "BrowserStack", "Git", "Jenkins", "SQL", "Figma", "VS Code", "Chrome DevTools"
+            ].map((tool, index) => (
+              <div
+                key={index}
+                className="font-mono text-sm px-8 py-4 border border-white/10 hover:border-violet-500/50 hover:bg-violet-500/5 hover:text-white hover:scale-105 hover:shadow-[0_0_20px_rgba(139,92,246,0.15)] transition-all rounded-2xl flex items-center gap-3 cursor-pointer group shrink-0"
+              >
+                <div className="w-2 h-2 bg-cyan-400 group-hover:bg-violet-400 rounded-full transition-colors"></div>
                 {tool}
               </div>
             ))}
