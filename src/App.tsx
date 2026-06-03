@@ -3,8 +3,9 @@ import { motion, useInView } from 'framer-motion';
 import {
   Menu, X, ExternalLink, Github, Linkedin, Mail,
   MapPin, Award, Bug, CheckCircle, MessageSquare, Users, Lightbulb,
-  Clock, Send, Layers, FileText, Eye, Brain
+  Clock, Send, Layers, FileText, Eye, EyeOff, Brain
 } from 'lucide-react';
+
 
 interface Project {
   id: number;
@@ -197,6 +198,367 @@ function AnimatedCounter({ end, suffix = "", className = "" }: { end: number; su
   return (
     <div ref={ref} className={className}>
       {count}{suffix}
+    </div>
+  );
+}
+
+// Interactive VAN & GO Simulator Component
+function VanGoSimulator() {
+  const [view, setView] = useState<'passenger' | 'driver'>('passenger');
+  const [distance, setDistance] = useState(9.1);
+  const [fuelPrice, setFuelPrice] = useState(250);
+  
+  // Seat grid: 12 seats. true = booked, false = available.
+  const [seats, setSeats] = useState<boolean[]>([
+    true, true, false, false, 
+    true, false, false, false, 
+    true, true, false, false
+  ]);
+  const [selectedSeat, setSelectedSeat] = useState<number | null>(null);
+  const [bookingConfirmed, setBookingConfirmed] = useState(false);
+  const [showRouteModal, setShowRouteModal] = useState(false);
+  const [showCnic, setShowCnic] = useState(false);
+  
+  // Driver settings
+  const [startLoc, setStartLoc] = useState("Faisalabad Clock Tower");
+  const [endLoc, setEndLoc] = useState("Samanabad");
+  const [tempStart, setTempStart] = useState(startLoc);
+  const [tempEnd, setTempEnd] = useState(endLoc);
+  const [lat, setLat] = useState("31.4131");
+  const [long, setLong] = useState("73.1135");
+  const [tempLat, setTempLat] = useState(lat);
+  const [tempLong, setTempLong] = useState(long);
+
+  const calculateFare = () => {
+    // Fare formula: (distance / 10) * fuelPrice
+    return Math.round((distance / 10) * fuelPrice);
+  };
+
+  const handleBookSeat = () => {
+    if (selectedSeat !== null) {
+      const newSeats = [...seats];
+      newSeats[selectedSeat] = true;
+      setSeats(newSeats);
+      setSelectedSeat(null);
+      setBookingConfirmed(true);
+      setTimeout(() => setBookingConfirmed(false), 3000);
+    }
+  };
+
+  const availableCount = seats.filter(s => !s).length;
+
+  return (
+    <div className="relative group rounded-[2.5rem] overflow-hidden border border-zinc-800/80 bg-zinc-950/40 p-4 backdrop-blur-xl hover:border-violet-500/50 hover:shadow-[0_20px_50px_rgba(139,92,246,0.15)] transition-all duration-500 text-left">
+      {/* Simulated Browser Header */}
+      <div className="flex items-center justify-between px-4 pb-4 border-b border-zinc-900 mb-4">
+        <div className="flex items-center gap-2">
+          <div className="w-3 h-3 rounded-full bg-rose-500/80"></div>
+          <div className="w-3 h-3 rounded-full bg-amber-500/80"></div>
+          <div className="w-3 h-3 rounded-full bg-emerald-500/80"></div>
+        </div>
+        <div className="text-zinc-500 text-[10px] sm:text-xs font-mono bg-zinc-950/80 px-4 py-1 rounded-full border border-zinc-900">
+          simulation.van-go.pk/app
+        </div>
+        <div className="w-8"></div>
+      </div>
+
+      {/* Simulator Navigation Tabs */}
+      <div className="grid grid-cols-2 gap-2 mb-4 bg-zinc-900/80 p-1.5 rounded-2xl border border-zinc-800/50">
+        <button
+          onClick={() => setView('passenger')}
+          className={`py-2 px-3 rounded-xl text-xs font-semibold tracking-wider transition-all duration-300 ${
+            view === 'passenger'
+              ? 'bg-gradient-to-r from-violet-600 to-cyan-500 text-white shadow-lg'
+              : 'text-zinc-400 hover:text-white hover:bg-zinc-800/50'
+          }`}
+        >
+          Passenger View
+        </button>
+        <button
+          onClick={() => setView('driver')}
+          className={`py-2 px-3 rounded-xl text-xs font-semibold tracking-wider transition-all duration-300 ${
+            view === 'driver'
+              ? 'bg-gradient-to-r from-violet-600 to-cyan-500 text-white shadow-lg'
+              : 'text-zinc-400 hover:text-white hover:bg-zinc-800/50'
+          }`}
+        >
+          Driver View
+        </button>
+      </div>
+
+      {/* Content Area */}
+      {view === 'passenger' ? (
+        <div className="space-y-4">
+          {/* Top route card */}
+          <div className="bg-zinc-900/60 p-4 rounded-2xl border border-zinc-800/50 relative overflow-hidden">
+            <div className="flex justify-between items-start mb-2">
+              <span className="text-[10px] font-bold tracking-widest text-cyan-400 uppercase">Selected Route</span>
+              <span className="text-[10px] text-zinc-500 font-mono">Faisalabad, PK</span>
+            </div>
+            
+            <div className="space-y-3 relative z-10">
+              <div className="flex items-center gap-3">
+                <div className="w-2.5 h-2.5 rounded-full bg-cyan-400 ring-4 ring-cyan-400/20 shrink-0"></div>
+                <div className="text-xs font-medium text-white truncate">{startLoc}</div>
+              </div>
+              <div className="w-0.5 h-4 bg-zinc-800 ml-1.25"></div>
+              <div className="flex items-center gap-3">
+                <div className="w-2.5 h-2.5 rounded-full bg-rose-500 ring-4 ring-rose-500/20 shrink-0"></div>
+                <div className="text-xs font-medium text-white truncate">{endLoc}</div>
+              </div>
+            </div>
+
+            {/* Fare Calculations Panel */}
+            <div className="mt-4 pt-3 border-t border-zinc-800/60 grid grid-cols-2 gap-4">
+              <div>
+                <span className="text-[10px] text-zinc-500 block">Distance</span>
+                <span className="text-sm font-semibold text-white font-mono">{distance.toFixed(1)} km</span>
+              </div>
+              <div>
+                <span className="text-[10px] text-zinc-500 block">Calculated Fare</span>
+                <span className="text-sm font-semibold text-violet-400 font-mono">Rs. {calculateFare()}</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Interactive Sliders (Simulator Controls) */}
+          <div className="bg-zinc-900/40 p-4 rounded-2xl border border-zinc-800/30 space-y-3">
+            <div className="flex justify-between items-center text-[10px] text-zinc-400">
+              <span>Adjust Distance:</span>
+              <span className="font-mono text-cyan-400 font-bold">{distance.toFixed(1)} km</span>
+            </div>
+            <input
+              type="range"
+              min="1"
+              max="30"
+              step="0.1"
+              value={distance}
+              onChange={(e) => setDistance(parseFloat(e.target.value))}
+              className="w-full h-1 bg-zinc-850 rounded-lg appearance-none cursor-pointer accent-cyan-400"
+            />
+
+            <div className="flex justify-between items-center text-[10px] text-zinc-400">
+              <span>Fuel Price (per liter):</span>
+              <span className="font-mono text-violet-400 font-bold">Rs. {fuelPrice}/L</span>
+            </div>
+            <input
+              type="range"
+              min="150"
+              max="350"
+              step="5"
+              value={fuelPrice}
+              onChange={(e) => setFuelPrice(parseInt(e.target.value))}
+              className="w-full h-1 bg-zinc-850 rounded-lg appearance-none cursor-pointer accent-violet-500"
+            />
+          </div>
+
+          {/* Seat Grid & Booking */}
+          <div className="bg-zinc-900/60 p-4 rounded-2xl border border-zinc-800/50">
+            <div className="flex justify-between items-center mb-3">
+              <span className="text-[10px] font-bold tracking-widest text-violet-400 uppercase">Seat Inventory</span>
+              <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full ${availableCount > 0 ? 'bg-emerald-500/10 text-emerald-400' : 'bg-rose-500/10 text-rose-400'}`}>
+                {availableCount} Seats Open
+              </span>
+            </div>
+
+            <div className="grid grid-cols-4 gap-2 mb-4 justify-items-center">
+              {seats.map((isBooked, idx) => {
+                const isSelected = selectedSeat === idx;
+                return (
+                  <button
+                    key={idx}
+                    disabled={isBooked}
+                    onClick={() => setSelectedSeat(isSelected ? null : idx)}
+                    className={`w-8 h-8 rounded-lg flex items-center justify-center text-[10px] font-bold transition-all relative ${
+                      isBooked
+                        ? 'bg-zinc-800/40 border border-zinc-700/30 text-zinc-600 cursor-not-allowed'
+                        : isSelected
+                        ? 'bg-gradient-to-br from-violet-500 to-cyan-500 border border-violet-400 text-white scale-110 shadow-lg'
+                        : 'bg-zinc-900 border border-zinc-800 hover:border-violet-500/50 text-emerald-400'
+                    }`}
+                  >
+                    {idx + 1}
+                  </button>
+                );
+              })}
+            </div>
+
+            {selectedSeat !== null ? (
+              <button
+                onClick={handleBookSeat}
+                className="w-full py-2 bg-gradient-to-r from-violet-600 to-cyan-500 text-white font-semibold text-xs rounded-xl shadow-lg hover:opacity-90 active:scale-95 transition-all"
+              >
+                Confirm Seat {selectedSeat + 1} Booking (Rs. {calculateFare()})
+              </button>
+            ) : bookingConfirmed ? (
+              <div className="w-full py-2 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-center font-semibold text-xs rounded-xl animate-pulse">
+                ✓ Seat Booked! Contract Subscribed
+              </div>
+            ) : (
+              <div className="text-zinc-500 text-[10px] text-center italic">
+                Select an open seat to simulate passenger onboarding
+              </div>
+            )}
+          </div>
+        </div>
+      ) : (
+        <div className="space-y-4">
+          {/* Driver profile details */}
+          <div className="bg-zinc-900/60 p-4 rounded-2xl border border-zinc-800/50 space-y-3">
+            <div className="flex justify-between items-center">
+              <span className="text-[10px] font-bold tracking-widest text-violet-400 uppercase">Driver Verification</span>
+              <span className="text-[9px] bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded-full border border-emerald-500/20 font-bold">VERIFIED</span>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3 text-xs">
+              <div className="bg-zinc-950/80 p-2.5 rounded-xl border border-zinc-900 relative">
+                <span className="text-[9px] text-zinc-500 block mb-1">CNIC (Verification ID)</span>
+                <div className="flex items-center justify-between font-mono text-[10px]">
+                  <span>{showCnic ? "35201-8374829-3" : "•••••-•••••••-•"}</span>
+                  <button 
+                    onClick={() => setShowCnic(!showCnic)}
+                    className="text-zinc-500 hover:text-white"
+                  >
+                    {showCnic ? <EyeOff size={12} /> : <Eye size={12} />}
+                  </button>
+                </div>
+              </div>
+              <div className="bg-zinc-950/80 p-2.5 rounded-xl border border-zinc-900">
+                <span className="text-[9px] text-zinc-500 block mb-1">Vehicle Plate</span>
+                <span className="font-mono font-semibold text-white">LEC-2504</span>
+              </div>
+            </div>
+
+            {/* Active route setting */}
+            <div className="pt-2 border-t border-zinc-800/60 flex justify-between items-center">
+              <div>
+                <span className="text-[9px] text-zinc-500 block">Operating Path</span>
+                <span className="text-xs text-white truncate block max-w-[140px] font-medium">{startLoc} → {endLoc}</span>
+              </div>
+              <button
+                onClick={() => {
+                  setTempStart(startLoc);
+                  setTempEnd(endLoc);
+                  setTempLat(lat);
+                  setTempLong(long);
+                  setShowRouteModal(true);
+                }}
+                className="px-3 py-1.5 bg-zinc-800 hover:bg-zinc-700 text-white rounded-lg text-[10px] font-semibold transition-colors"
+              >
+                Change Route
+              </button>
+            </div>
+          </div>
+
+          {/* Earnings Analytics */}
+          <div className="bg-zinc-900/60 p-4 rounded-2xl border border-zinc-800/50 space-y-3">
+            <span className="text-[10px] font-bold tracking-widest text-cyan-400 uppercase block">Daily Earnings Summary</span>
+            <div className="grid grid-cols-3 gap-2">
+              <div className="bg-zinc-950/50 p-2 rounded-xl text-center border border-zinc-900">
+                <span className="text-[8px] text-zinc-500 block">Gross Revenue</span>
+                <span className="font-mono text-xs font-bold text-white">Rs. 4,500</span>
+              </div>
+              <div className="bg-zinc-950/50 p-2 rounded-xl text-center border border-zinc-900">
+                <span className="text-[8px] text-zinc-500 block">Fuel Cost</span>
+                <span className="font-mono text-xs font-bold text-rose-400">Rs. 1,250</span>
+              </div>
+              <div className="bg-zinc-950/50 p-2 rounded-xl text-center border border-zinc-900">
+                <span className="text-[8px] text-zinc-500 block">Net Profit</span>
+                <span className="font-mono text-xs font-bold text-emerald-400">Rs. 3,250</span>
+              </div>
+            </div>
+            <div className="bg-zinc-950/50 p-2.5 rounded-xl border border-zinc-900 flex justify-between items-center text-[10px]">
+              <span className="text-zinc-400">Active Subs / Contracts:</span>
+              <span className="font-semibold text-white font-mono bg-violet-500/10 text-violet-400 px-2 py-0.5 rounded-full border border-violet-500/20">5 Weekly, 3 Monthly</span>
+            </div>
+          </div>
+
+          {/* Map API coordinates simulation display */}
+          <div className="bg-zinc-900/40 p-3.5 rounded-2xl border border-zinc-800/30">
+            <div className="flex justify-between items-center text-[10px] mb-1.5">
+              <span className="text-zinc-500">Live GPS Plotter (Coordinates):</span>
+              <span className="font-mono text-cyan-400 font-bold bg-cyan-500/5 px-1.5 py-0.5 rounded border border-cyan-500/10">ACTIVE</span>
+            </div>
+            <div className="text-[11px] font-mono text-zinc-400 grid grid-cols-2 gap-2 text-center">
+              <div className="bg-zinc-950/70 p-1.5 rounded border border-zinc-900">Lat: {lat}</div>
+              <div className="bg-zinc-950/70 p-1.5 rounded border border-zinc-900">Lng: {long}</div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Driver route management modal simulation */}
+      {showRouteModal && (
+        <div className="absolute inset-0 bg-zinc-950/95 backdrop-blur-md flex flex-col justify-center p-5 z-20 transition-all duration-300">
+          <div className="space-y-4">
+            <div className="flex justify-between items-center pb-2 border-b border-zinc-800">
+              <span className="text-xs font-bold text-white uppercase tracking-wider">Driver Route Modal</span>
+              <button 
+                onClick={() => setShowRouteModal(false)}
+                className="text-zinc-400 hover:text-white text-xs font-bold"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="space-y-3 text-xs">
+              <div>
+                <label className="block text-[10px] text-zinc-500 mb-1">Start Location</label>
+                <input
+                  type="text"
+                  value={tempStart}
+                  onChange={(e) => setTempStart(e.target.value)}
+                  className="w-full bg-zinc-900 border border-zinc-800 rounded-lg p-2 text-white font-medium focus:border-violet-500 outline-none text-left"
+                />
+              </div>
+
+              <div>
+                <label className="block text-[10px] text-zinc-500 mb-1">End Location</label>
+                <input
+                  type="text"
+                  value={tempEnd}
+                  onChange={(e) => setTempEnd(e.target.value)}
+                  className="w-full bg-zinc-900 border border-zinc-800 rounded-lg p-2 text-white font-medium focus:border-violet-500 outline-none text-left"
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-2">
+                <div>
+                  <label className="block text-[9px] text-zinc-500 mb-1">Start Latitude</label>
+                  <input
+                    type="text"
+                    value={tempLat}
+                    onChange={(e) => setTempLat(e.target.value)}
+                    className="w-full bg-zinc-900 border border-zinc-800 rounded-lg p-2 text-white font-mono focus:border-violet-500 outline-none text-left"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[9px] text-zinc-500 mb-1">Start Longitude</label>
+                  <input
+                    type="text"
+                    value={tempLong}
+                    onChange={(e) => setTempLong(e.target.value)}
+                    className="w-full bg-zinc-900 border border-zinc-800 rounded-lg p-2 text-white font-mono focus:border-violet-500 outline-none text-left"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <button
+              onClick={() => {
+                setStartLoc(tempStart);
+                setEndLoc(tempEnd);
+                setLat(tempLat);
+                setLong(tempLong);
+                setShowRouteModal(false);
+              }}
+              className="w-full py-2.5 bg-gradient-to-r from-violet-600 to-cyan-500 text-white font-bold text-xs rounded-xl shadow-lg hover:opacity-90 transition-all"
+            >
+              Update Operating Path
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -690,10 +1052,10 @@ function App() {
                   Final Year Project (FYP)
                 </h2>
                 <div className="text-2xl text-cyan-400 font-medium mb-6">
-                  Vango Application
+                  "VAN & GO" Commuting Platform
                 </div>
                 <p className="text-zinc-400 text-lg leading-relaxed">
-                  An advanced mobile and web-based logistics ecosystem designed to streamline transportation and dispatching operations. Features real-time route optimization, live geolocation driver-tracking, and an automated verification dashboard to guarantee seamless business pipelines.
+                  A modern on-demand ride-sharing and transport management application tailored for fixed-route commercial commuting (vans, shuttles, or corporate pools) in Pakistan. The platform introduces localized elements such as Rupees (Rs.) pricing, petrol-based fare calculations, and CNIC requirements to meet local transport compliance.
                 </p>
               </motion.div>
 
@@ -708,11 +1070,11 @@ function App() {
                 <div className="text-xs uppercase text-zinc-500 font-mono mb-2">MY ROLE IN THE PROJECT</div>
                 <div className="font-semibold text-lg text-white mb-2">Lead SQA & Automation Architect</div>
                 <p className="text-zinc-400 text-sm">
-                  Responsible for designing the automation pipelines, constructing LLM prompt workflows for script generation (Cypress/Postman/Selenium), and integrating automated bug logging with Jira APIs.
+                  Spearheaded the functional and API testing strategies. Designed automated regression suites verifying the dynamic fare calculation logic, simulated GPS coordinate tracking, localized verification flows (CNIC/Licenses), and high-capacity seat inventory safeguards.
                 </p>
               </motion.div>
 
-              {/* Features */}
+              {/* Ecosystem Features */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -720,13 +1082,38 @@ function App() {
                 transition={{ duration: 0.6, delay: 0.2 }}
                 className="space-y-4"
               >
-                <div className="text-xs uppercase text-zinc-500 font-mono">KEY FEATURES</div>
+                <div className="text-xs uppercase text-zinc-500 font-mono">DUAL-USER ECOSYSTEM</div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="bg-zinc-950/30 p-4 rounded-xl border border-zinc-800/40">
+                    <div className="font-semibold text-cyan-400 text-sm mb-1">Passenger Experience</div>
+                    <p className="text-zinc-400 text-xs">
+                      Enables commuters to view active routes, track seat availability in real-time, calculate distance-based fares, and subscribe to weekly/monthly contracts.
+                    </p>
+                  </div>
+                  <div className="bg-zinc-950/30 p-4 rounded-xl border border-zinc-800/40">
+                    <div className="font-semibold text-violet-400 text-sm mb-1">Driver Management</div>
+                    <p className="text-zinc-400 text-xs">
+                      Empowers drivers to establish route boundaries using interactive maps, onboard passengers dynamically, and track fuel expenses against daily earnings.
+                    </p>
+                  </div>
+                </div>
+              </motion.div>
+
+              {/* Core Features */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.3 }}
+                className="space-y-4"
+              >
+                <div className="text-xs uppercase text-zinc-500 font-mono">KEY FUNCTIONALITY</div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {[
-                    { title: "Real-Time Tracking", desc: "Live vehicle geolocation updates and route diagnostics." },
-                    { title: "Smart Dispatching", desc: "Dynamic dispatches assignment using optimal heuristics routing." },
-                    { title: "Automated QA Verification", desc: "Integrated end-to-end regression tests assuring system stability." },
-                    { title: "CI/CD Deployment", desc: "Automated build and test suites validating code check-ins." }
+                    { title: "Dynamic Fare Engine", desc: "Petrol-based pricing (Rs. 250/L) mapped to precise coordinates." },
+                    { title: "Seat Inventory Safeguard", desc: "Tracks available seats (e.g. 8 seats) to prevent overbooking." },
+                    { title: "Localized Compliance", desc: "Mandates CNIC, driving license, and license plate checks." },
+                    { title: "Weekly/Monthly Contracts", desc: "Supports recurring commuting subscriptions for steady ridership." }
                   ].map((feat, idx) => (
                     <div key={idx} className="flex gap-3 text-left">
                       <CheckCircle className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
@@ -744,12 +1131,12 @@ function App() {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.3 }}
+                transition={{ duration: 0.6, delay: 0.4 }}
                 className="space-y-3"
               >
-                <div className="text-xs uppercase text-zinc-500 font-mono">TECHNOLOGIES USED</div>
+                <div className="text-xs uppercase text-zinc-500 font-mono">TECH STACK & INTEGRATIONS</div>
                 <div className="flex flex-wrap gap-2">
-                  {["React", "FastAPI", "Python", "Cypress", "OpenAI API", "PostgreSQL", "Docker", "Jira API"].map(tech => (
+                  {["React Native", "Node.js", "Cypress", "Postman API", "Google Maps API", "MongoDB", "Docker", "Jira API"].map(tech => (
                     <span key={tech} className="text-xs px-3 py-1.5 bg-zinc-950 border border-zinc-800 rounded-lg text-zinc-400">
                       {tech}
                     </span>
@@ -762,7 +1149,7 @@ function App() {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.4 }}
+                transition={{ duration: 0.6, delay: 0.5 }}
                 className="flex flex-wrap gap-4 pt-4"
               >
                 <a
@@ -792,31 +1179,9 @@ function App() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.8 }}
-                className="relative group rounded-[2.5rem] overflow-hidden border border-zinc-800/80 bg-zinc-950/40 p-4 backdrop-blur-xl hover:border-violet-500/50 hover:shadow-[0_20px_50px_rgba(139,92,246,0.15)] transition-all duration-500"
+                className="w-full"
               >
-                {/* Simulated Glassmorphism Browser Header */}
-                <div className="flex items-center justify-between px-4 pb-4 border-b border-zinc-900">
-                  <div className="flex items-center gap-2">
-                    <div className="w-3 h-3 rounded-full bg-rose-500/80"></div>
-                    <div className="w-3 h-3 rounded-full bg-amber-500/80"></div>
-                    <div className="w-3 h-3 rounded-full bg-emerald-500/80"></div>
-                  </div>
-                  <div className="text-zinc-500 text-xs font-mono bg-zinc-950/80 px-4 py-1 rounded-full border border-zinc-900">
-                    fyp.vango-app.com/dashboard
-                  </div>
-                  <div className="w-8"></div>
-                </div>
-
-                {/* Dashboard Image Preview */}
-                <div className="relative mt-4 aspect-video rounded-2xl overflow-hidden bg-zinc-900 border border-zinc-800">
-                  <img
-                    src="/images/fyp_preview.png"
-                    alt="Vango Application Dashboard Preview"
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  {/* Glowing Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/80 via-transparent to-transparent"></div>
-                </div>
+                <VanGoSimulator />
               </motion.div>
             </div>
 
