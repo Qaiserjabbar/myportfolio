@@ -110,6 +110,186 @@ const projects: Project[] = [
     achievements: ["Cross-platform clipboard testing", "Validated character rendering", "Ensured mobile responsiveness"],
     demo: "https://www.invisible-character.net/",
     image: "https://www.invisible-character.net/web_assets/frontend/images/logo.svg?v=2.0"
+  },
+  {
+    id: 9,
+    title: "ImageToText.info QA",
+    description: "Tested performance and extraction accuracy of a high-traffic image-to-text converter. Validated support for multiple image formats and multilingual OCR accuracy.",
+    tools: ["Manual Testing", "Postman", "Exploratory Testing"],
+    type: "OCR & Text Extraction",
+    achievements: ["Validated OCR extraction accuracy for 10+ languages", "Tested boundary limits for file size uploads", "Conducted responsive layout checks across multiple viewport widths"],
+    demo: "http://imagetotext.info/",
+    image: "https://www.imagetotext.info/favicon.ico"
+  },
+  {
+    id: 10,
+    title: "OCR.best Performance Testing",
+    description: "Performed end-to-end quality assurance of an AI-powered OCR converter. Tested text recognition speed, document layout preservation, and cloud API integration.",
+    tools: ["API Testing", "Postman", "Load Testing"],
+    type: "AI OCR Validation",
+    achievements: ["Identified and documented 15+ text layout rendering issues", "Tested API integration latency under simulated loads", "Verified output formatting options (.txt, .docx, .pdf)"],
+    demo: "https://www.ocr.best/",
+    image: "https://www.ocr.best/favicon.ico"
+  },
+  {
+    id: 11,
+    title: "ParafrasearTextos.net Validation",
+    description: "Conducted localization and functional testing for a Spanish paraphrasing tool. Verified grammatical correctness, vocabulary variety, and synonym suggestions.",
+    tools: ["Localization Testing", "Manual QA", "Functional Testing"],
+    type: "NLP & Localization QA",
+    achievements: ["Validated accuracy of Portuguese-to-Spanish translation models", "Ensured proper rendering of accented characters (ñ, á, é)", "Tested semantic coherence of rewritten Spanish sentences"],
+    demo: "https://www.parafraseartextos.net/",
+    image: "https://www.parafraseartextos.net/favicon.ico"
+  },
+  {
+    id: 12,
+    title: "ParaphraseOnline.io QA",
+    description: "Performed comprehensive UI/UX and functional testing of a web-based paraphrasing utility. Checked real-time processing and sentence rephrasing variations.",
+    tools: ["Manual Testing", "UI/UX Testing", "Cross-Browser Testing"],
+    type: "Web Utility Testing",
+    achievements: ["Validated sentence rewriting accuracy against benchmark texts", "Performed cross-browser compatibility tests on Chrome, Firefox, and Safari", "Ensured seamless transition between different rewriting modes"],
+    demo: "https://www.paraphraseonline.io/",
+    image: "https://www.paraphraseonline.io/favicon.ico"
+  },
+  {
+    id: 13,
+    title: "EssayTyper.info Validation",
+    description: "Tested interactive text generation tools, verifying responsive keystroke triggers, output coherence, and speed of typing simulation.",
+    tools: ["Functional Testing", "Exploratory Testing", "UI/UX Testing"],
+    type: "Interactive Web QA",
+    achievements: ["Validated simulated typing responsiveness during rapid input", "Tested mobile layout responsiveness and virtual keyboard support", "Reported edge-case glitches in auto-scrolling content windows"],
+    demo: "https://www.essaytyper.info/",
+    image: "https://www.essaytyper.info/favicon.ico"
+  },
+  {
+    id: 14,
+    title: "ImageToText.cc QA",
+    description: "Quality assurance of an image text extractor. Tested image upload queues, batch processing, and download formats.",
+    tools: ["Manual Testing", "API Testing", "Boundary Testing"],
+    type: "OCR Web App QA",
+    achievements: ["Tested drag-and-drop file upload responsiveness", "Validated text retrieval accuracy from blurred images", "Ensured zip download functionality for batch extractions worked correctly"],
+    demo: "https://www.imagetotext.cc/",
+    image: "https://www.imagetotext.cc/favicon.ico"
+  },
+  {
+    id: 15,
+    title: "JpgToText.com Verification",
+    description: "End-to-end functional testing of a JPG image converter. Verified file format conversions, OCR speeds, and data safety features.",
+    tools: ["Functional Testing", "Security Testing", "Manual QA"],
+    type: "Media Conversion QA",
+    achievements: ["Tested conversions from JPG, PNG, and WebP formats", "Verified HTTPS data transfer and temporary file deletion policies", "Checked UI feedback for unsupported file sizes and formats"],
+    demo: "https://www.jpgtotext.com/",
+    image: "https://www.jpgtotext.com/favicon.ico"
+  },
+  {
+    id: 16,
+    title: "SummarizingTool.net QA",
+    description: "Quality assurance of an NLP-based text summarizing web app. Checked character limits, summary length slider adjustments, and key sentences extraction.",
+    tools: ["API Testing", "UI/UX Testing", "Regression Testing"],
+    type: "AI Summarization QA",
+    achievements: ["Validated summary length adjustments via UI sliders", "Verified extraction vs. abstraction algorithms accuracy", "Conducted regression tests after major NLP core library updates"],
+    demo: "https://www.summarizingtool.net/",
+    image: "https://www.summarizingtool.net/favicon.ico"
+  },
+  {
+    id: 17,
+    title: "Parafrasis.org Validation",
+    description: "Manual and automated validation of a popular Spanish paraphrasing platform. Verified rewriting modes, synonym selections, and user settings retention.",
+    tools: ["Manual QA", "Selenium", "Localization Testing"],
+    type: "NLP Validation",
+    achievements: ["Tested localization of Spanish dialect vocabularies", "Validated session and cookies storage of user preferences", "Conducted UI automation scripts for regular sanity checks"],
+    demo: "https://www.parafrasis.org/",
+    image: "https://www.parafrasis.org/favicon.ico"
+  },
+  {
+    id: 18,
+    title: "DetectorDePlagio.org QA",
+    description: "Verified plagiarism detection engine speed, depth of search indexes, and output report accuracy.",
+    tools: ["API Testing", "Load Testing", "Exploratory Testing"],
+    type: "Data Processing QA",
+    achievements: ["Tested database query efficiency for long articles", "Validated accuracy of matching source URL citations", "Checked security vulnerability points on input fields"],
+    demo: "https://www.detectordeplagio.org/",
+    image: "https://www.detectordeplagio.org/favicon.ico"
+  },
+  {
+    id: 19,
+    title: "ExtractTextFromImage.com QA",
+    description: "QA for an image OCR utility. Tested optical character recognition accuracy on low-contrast and skewed image files.",
+    tools: ["Manual Testing", "UI/UX Testing", "Cross-Browser Testing"],
+    type: "OCR Utility QA",
+    achievements: ["Tested rotated image alignment auto-corrections", "Verified clipboard integration and download reliability", "Ensured responsive scaling on tablets and mobile devices"],
+    demo: "https://www.extracttextfromimage.com/",
+    image: "https://www.extracttextfromimage.com/favicon.ico"
+  },
+  {
+    id: 20,
+    title: "Essayness.com Validation",
+    description: "Tested features of an essay generation and assistance utility, checking topic categorization and text generation speed.",
+    tools: ["Functional Testing", "Manual QA", "Regression Testing"],
+    type: "Content Tool Testing",
+    achievements: ["Validated search filters for topics and categories", "Identified and fixed double-loading API actions on page load", "Checked readability levels of generated content templates"],
+    demo: "http://essayness.com/",
+    image: "https://essayness.com/favicon.ico"
+  },
+  {
+    id: 21,
+    title: "Editpad.org QA & Testing",
+    description: "End-to-end verification of an online notepad with rich writing tools. Tested word counting, autosave features, and document exports.",
+    tools: ["Cypress", "Functional Testing", "UI/UX Testing"],
+    type: "Rich Text Web App QA",
+    achievements: ["Validated auto-save functionality in LocalStorage and IndexedDB", "Tested file upload and download formats (.txt, .docx)", "Automated critical user flows using Cypress"],
+    demo: "https://www.editpad.org/",
+    image: "https://www.editpad.org/favicon.ico"
+  },
+  {
+    id: 22,
+    title: "ResumidorDeTextos.net Verification",
+    description: "Conducted Spanish language verification of a text summarizing tool. Tested extraction logic and reading time savings.",
+    tools: ["Localization Testing", "Manual Testing", "Exploratory Testing"],
+    type: "Localization QA",
+    achievements: ["Validated Spanish linguistic rules in key summaries", "Checked layout rendering in mobile landscape orientation", "Ensured that bullet-point summary generators output correct structures"],
+    demo: "https://www.resumidordetextos.net/",
+    image: "https://www.resumidordetextos.net/favicon.ico"
+  },
+  {
+    id: 23,
+    title: "ParagraphGenerator.io QA",
+    description: "Quality assurance of an AI paragraph generator. Tested paragraph tone adjustments, length settings, and keyword optimization inserts.",
+    tools: ["Manual QA", "API Testing", "Postman"],
+    type: "AI Content Tool QA",
+    achievements: ["Verified writing tone selector controls (formal, informal, creative)", "Tested keyword stuffing validation and error handling limits", "Checked API backend responsiveness for long-form requests"],
+    demo: "https://www.paragraphgenerator.io/",
+    image: "https://www.paragraphgenerator.io/favicon.ico"
+  },
+  {
+    id: 24,
+    title: "StandardDeviationCalculator.io Testing",
+    description: "Mathematical and functional testing of a statistical calculator. Verified formulas, population vs sample deviations, and variance outputs.",
+    tools: ["Functional Testing", "Boundary Testing", "Manual QA"],
+    type: "Calculator QA",
+    achievements: ["Validated calculations against standard statistical datasets", "Tested input handling of negative numbers, decimals, and commas", "Checked edge case error handling for invalid input formats"],
+    demo: "https://www.standarddeviationcalculator.io/",
+    image: "https://www.standarddeviationcalculator.io/favicon.ico"
+  },
+  {
+    id: 25,
+    title: "TextoInvisible.info Verification",
+    description: "Functional and platform compatibility testing of an invisible character utility for Spanish users. Tested paste functions in WhatsApp, Discord, and Instagram.",
+    tools: ["Manual Testing", "Cross-Platform Testing", "Exploratory Testing"],
+    type: "Utility App QA",
+    achievements: ["Validated clipboard rendering in major messaging platforms", "Tested accessibility options and screen reader compatibility", "Ensured zero-width spaces are copied successfully without encoding errors"],
+    demo: "https://www.textoinvisible.info/",
+    image: "https://www.textoinvisible.info/favicon.ico"
+  },
+  {
+    id: 26,
+    title: "Humanizar-Texto.info QA",
+    description: "Tested an AI text humanizer tool. Checked rewrite naturalness, bypass of AI detectors, and Spanish localization style guide.",
+    tools: ["Manual QA", "Exploratory Testing", "Localization Testing"],
+    type: "AI/NLP Localization QA",
+    achievements: ["Tested readability improvement scores before and after text humanization", "Verified bypass rate against 3rd-party Spanish AI detector models", "Checked character limit warning prompts for unpaid users"],
+    demo: "https://www.humanizar-texto.info/",
+    image: "https://www.humanizar-texto.info/favicon.ico"
   }
 ];
 
@@ -573,6 +753,27 @@ function App() {
     message: ''
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showAllProjects, setShowAllProjects] = useState(false);
+  const [columns, setColumns] = useState(4);
+
+  useEffect(() => {
+    const updateColumns = () => {
+      const width = window.innerWidth;
+      if (width >= 1280) { // xl
+        setColumns(4);
+      } else if (width >= 1024) { // lg
+        setColumns(3);
+      } else if (width >= 640) { // sm
+        setColumns(2);
+      } else {
+        setColumns(1);
+      }
+    };
+    
+    updateColumns();
+    window.addEventListener('resize', updateColumns);
+    return () => window.removeEventListener('resize', updateColumns);
+  }, []);
 
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
@@ -619,7 +820,7 @@ function App() {
     <div className="bg-zinc-950 text-white overflow-x-hidden">
       {/* Navbar */}
       <nav className="fixed top-0 left-0 right-0 z-50 bg-zinc-950/90 backdrop-blur-lg border-b border-zinc-800">
-        <div className="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+        <div className="max-w-5xl mx-auto px-6 py-5 flex items-center justify-between">
           <button
             onClick={() => {
               window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -713,7 +914,7 @@ function App() {
           style={{ backgroundImage: "url('/images/hero-bg.jpg')" }}
         />
 
-        <div className="max-w-7xl mx-auto px-6 relative z-10 grid md:grid-cols-12 gap-12 items-center">
+        <div className="max-w-5xl mx-auto px-6 relative z-10 grid md:grid-cols-12 gap-12 items-center">
           <div className="md:col-span-7">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -875,7 +1076,7 @@ function App() {
 
       {/* SKILLS */}
       <section id="skills" className="py-24 bg-zinc-900">
-        <div className="max-w-7xl mx-auto px-6">
+        <div className="max-w-5xl mx-auto px-6">
           <div className="flex justify-between items-end mb-16">
             <div>
               <div className="text-xs uppercase tracking-widest text-violet-400">CHAPTER 02</div>
@@ -933,7 +1134,7 @@ function App() {
 
       {/* OTHER SKILLS */}
       <section id="other-skills" className="py-24 bg-zinc-950 border-t border-zinc-900">
-        <div className="max-w-7xl mx-auto px-6">
+        <div className="max-w-5xl mx-auto px-6">
           <div className="flex justify-between items-end mb-16">
             <div>
               <div className="text-xs uppercase tracking-widest text-violet-400">ADDITIONAL SKILLS</div>
@@ -970,7 +1171,7 @@ function App() {
 
       {/* PROJECTS */}
       <section id="projects" className="py-28 border-t border-zinc-900">
-        <div className="max-w-7xl mx-auto px-6">
+        <div className="max-w-5xl mx-auto px-6">
           <div className="text-center mb-16">
             <div className="inline px-5 py-2 rounded-full bg-white/5 text-xs tracking-widest mb-4">CHAPTER 03</div>
             <h2 className="text-6xl font-semibold tracking-[-2px]">Featured Testing Projects</h2>
@@ -978,7 +1179,7 @@ function App() {
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {projects.map((project, index) => (
+            {projects.slice(0, showAllProjects ? projects.length : columns * 3).map((project, index) => (
               <motion.div
                 key={project.id}
                 initial={{ opacity: 0, y: 40 }}
@@ -1031,12 +1232,26 @@ function App() {
               </motion.div>
             ))}
           </div>
+
+          {projects.length > columns * 3 && (
+            <div className="flex justify-center mt-12">
+              <motion.button
+                onClick={() => setShowAllProjects(!showAllProjects)}
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.985 }}
+                className="px-8 py-4 bg-zinc-900 border border-zinc-800 hover:border-violet-500/50 hover:bg-violet-500/10 text-white rounded-2xl font-semibold flex items-center gap-2 transition-all duration-300 shadow-xl"
+              >
+                {showAllProjects ? "Show Less" : "View More Projects"}
+                <Layers className="w-4 h-4" />
+              </motion.button>
+            </div>
+          )}
         </div>
       </section>
 
       {/* FYP (FINAL YEAR PROJECT) */}
       <section id="fyp" className="py-28 bg-zinc-900 border-t border-zinc-800">
-        <div className="max-w-7xl mx-auto px-6">
+        <div className="max-w-5xl mx-auto px-6">
           <div className="flex flex-col lg:flex-row gap-16 items-center">
             
             {/* Left Content Column */}
@@ -1052,14 +1267,14 @@ function App() {
                   Final Year Project (FYP)
                 </h2>
                 <div className="text-2xl text-cyan-400 font-medium mb-6">
-                  "VAN & GO" Commuting Platform
+                  Founder of "VAN & GO" Commuting Platform
                 </div>
                 <p className="text-zinc-400 text-lg leading-relaxed">
-                  A modern on-demand ride-sharing and transport management application tailored for fixed-route commercial commuting (vans, shuttles, or corporate pools) in Pakistan. The platform introduces localized elements such as Rupees (Rs.) pricing, petrol-based fare calculations, and CNIC requirements to meet local transport compliance.
+                  As the Founder of the VAN & GO commuting platform, I conceptualized, designed, and launched this modern on-demand ride-sharing and transport management application tailored for fixed-route commercial commuting (vans, shuttles, or corporate pools) in Pakistan. The platform introduces localized elements such as Rupees (Rs.) pricing, petrol-based fare calculations, and CNIC requirements to meet local transport compliance.
                 </p>
               </motion.div>
 
-              {/* My Role */}
+              {/* Foundership */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -1067,10 +1282,10 @@ function App() {
                 transition={{ duration: 0.6, delay: 0.1 }}
                 className="bg-zinc-950/50 backdrop-blur-md border border-zinc-800 p-6 rounded-2xl"
               >
-                <div className="text-xs uppercase text-zinc-500 font-mono mb-2">MY ROLE IN THE PROJECT</div>
-                <div className="font-semibold text-lg text-white mb-2">Lead SQA & Automation Architect</div>
+                <div className="text-xs uppercase text-zinc-500 font-mono mb-2">FOUNDERSHIP</div>
+                <div className="font-semibold text-lg text-white mb-2">Founder of VAN & GO App</div>
                 <p className="text-zinc-400 text-sm">
-                  Spearheaded the functional and API testing strategies. Designed automated regression suites verifying the dynamic fare calculation logic, simulated GPS coordinate tracking, localized verification flows (CNIC/Licenses), and high-capacity seat inventory safeguards.
+                  Conceptualized and spearheaded the product vision and full-stack architecture. Directed both the product design and quality engineering efforts, establishing core commuting contract models, dynamic fare calculations, and security verification standards.
                 </p>
               </motion.div>
 
@@ -1191,7 +1406,7 @@ function App() {
 
       {/* EXPERIENCE */}
       <section id="experience" className="py-28 bg-zinc-900">
-        <div className="max-w-6xl mx-auto px-6">
+        <div className="max-w-5xl mx-auto px-6">
           <div className="mb-16">
             <div className="text-xs tracking-[2px] text-violet-400 mb-2">CHAPTER 04 — JOURNEY</div>
             <h2 className="text-6xl font-semibold tracking-tighter">Professional Experience</h2>
@@ -1290,7 +1505,7 @@ function App() {
 
       {/* LEARNING */}
       <section id="learning" className="py-28 border-t border-zinc-900">
-        <div className="max-w-7xl mx-auto px-6">
+        <div className="max-w-5xl mx-auto px-6">
           <div className="flex flex-col lg:flex-row gap-20">
             <div className="lg:w-5/12">
               <div className="uppercase text-xs text-violet-400 tracking-widest mb-4">CHAPTER 05</div>
@@ -1323,7 +1538,7 @@ function App() {
 
       {/* WHY HIRE ME */}
       <section className="py-28 bg-zinc-950 border-t border-b border-zinc-900">
-        <div className="max-w-7xl mx-auto px-6">
+        <div className="max-w-5xl mx-auto px-6">
           <div className="text-center mb-16">
             <div className="mx-auto w-16 h-px bg-gradient-to-r from-transparent via-violet-500 to-transparent mb-6"></div>
             <h2 className="text-5xl font-semibold tracking-tight">Why Work With Me?</h2>
@@ -1397,7 +1612,7 @@ function App() {
 
       {/* TOOLS */}
       <section className="py-20 border-t border-zinc-900 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-6 mb-12">
+        <div className="max-w-5xl mx-auto px-6 mb-12">
           <div className="text-center">
             <h3 className="text-sm tracking-[3px] text-zinc-400">TOOLS &amp; TECHNOLOGIES I USE</h3>
           </div>
@@ -1429,7 +1644,7 @@ function App() {
 
       {/* CONTACT */}
       <section id="contact" className="py-28 bg-zinc-950 border-t border-zinc-800 relative">
-        <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-12 gap-x-20">
+        <div className="max-w-5xl mx-auto px-6 grid md:grid-cols-12 gap-x-20">
           <div className="md:col-span-5">
             <div className="text-xs uppercase font-medium tracking-widest mb-6">CHAPTER 06 — GET IN TOUCH</div>
 
@@ -1544,7 +1759,7 @@ function App() {
 
       {/* FOOTER */}
       <footer className="bg-black py-20 text-xs border-t border-zinc-900">
-        <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-12 gap-y-16">
+        <div className="max-w-5xl mx-auto px-6 grid md:grid-cols-12 gap-y-16">
           <div className="md:col-span-5">
             <div className="flex items-center gap-3 mb-6">
               <div className="w-6 h-6 rounded-xl bg-gradient-to-br from-violet-500 to-cyan-400 flex items-center justify-center">
