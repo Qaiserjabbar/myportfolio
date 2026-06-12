@@ -820,7 +820,7 @@ function App() {
     <div className="bg-zinc-950 text-white overflow-x-hidden">
       {/* Navbar */}
       <nav className="fixed top-0 left-0 right-0 z-50 bg-zinc-950/90 backdrop-blur-lg border-b border-zinc-800">
-        <div className="max-w-5xl mx-auto px-6 py-5 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
           <button
             onClick={() => {
               window.scrollTo({ top: 0, behavior: 'smooth' });
