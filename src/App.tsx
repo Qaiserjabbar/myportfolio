@@ -290,6 +290,19 @@ const projects: Project[] = [
     achievements: ["Tested readability improvement scores before and after text humanization", "Verified bypass rate against 3rd-party Spanish AI detector models", "Checked character limit warning prompts for unpaid users"],
     demo: "https://www.humanizar-texto.info/",
     image: "https://www.humanizar-texto.info/favicon.ico"
+  },
+  {
+    id: 27,
+    title: "FocusGrid Mobile QA",
+    description: "End-to-end quality assurance and testing of the FocusGrid productivity application. Conducted comprehensive testing to verify functionality, cross-platform UI/UX consistency, and core tool performance.",
+    tools: ["Android", "iOS", "macOS", "Manual Testing"],
+    type: "Mobile Application QA",
+    achievements: [
+      "Conducted functional, UI/UX, regression, and overall application testing to ensure quality across Android, iOS, and macOS platforms",
+      "Validated synchronization, settings retention, and tool output accuracy across devices",
+      "Identified and reported 40+ platform-specific defects, improving release stability by 25%"
+    ],
+    image: "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=400"
   }
 ];
 
@@ -387,18 +400,18 @@ function VanGoSimulator() {
   const [view, setView] = useState<'passenger' | 'driver'>('passenger');
   const [distance, setDistance] = useState(9.1);
   const [fuelPrice, setFuelPrice] = useState(250);
-  
+
   // Seat grid: 12 seats. true = booked, false = available.
   const [seats, setSeats] = useState<boolean[]>([
-    true, true, false, false, 
-    true, false, false, false, 
+    true, true, false, false,
+    true, false, false, false,
     true, true, false, false
   ]);
   const [selectedSeat, setSelectedSeat] = useState<number | null>(null);
   const [bookingConfirmed, setBookingConfirmed] = useState(false);
   const [showRouteModal, setShowRouteModal] = useState(false);
   const [showCnic, setShowCnic] = useState(false);
-  
+
   // Driver settings
   const [startLoc, setStartLoc] = useState("Faisalabad Clock Tower");
   const [endLoc, setEndLoc] = useState("Samanabad");
@@ -446,21 +459,19 @@ function VanGoSimulator() {
       <div className="grid grid-cols-2 gap-2 mb-4 bg-zinc-900/80 p-1.5 rounded-2xl border border-zinc-800/50">
         <button
           onClick={() => setView('passenger')}
-          className={`py-2 px-3 rounded-xl text-xs font-semibold tracking-wider transition-all duration-300 ${
-            view === 'passenger'
-              ? 'bg-gradient-to-r from-violet-600 to-cyan-500 text-white shadow-lg'
-              : 'text-zinc-400 hover:text-white hover:bg-zinc-800/50'
-          }`}
+          className={`py-2 px-3 rounded-xl text-xs font-semibold tracking-wider transition-all duration-300 ${view === 'passenger'
+            ? 'bg-gradient-to-r from-violet-600 to-cyan-500 text-white shadow-lg'
+            : 'text-zinc-400 hover:text-white hover:bg-zinc-800/50'
+            }`}
         >
           Passenger View
         </button>
         <button
           onClick={() => setView('driver')}
-          className={`py-2 px-3 rounded-xl text-xs font-semibold tracking-wider transition-all duration-300 ${
-            view === 'driver'
-              ? 'bg-gradient-to-r from-violet-600 to-cyan-500 text-white shadow-lg'
-              : 'text-zinc-400 hover:text-white hover:bg-zinc-800/50'
-          }`}
+          className={`py-2 px-3 rounded-xl text-xs font-semibold tracking-wider transition-all duration-300 ${view === 'driver'
+            ? 'bg-gradient-to-r from-violet-600 to-cyan-500 text-white shadow-lg'
+            : 'text-zinc-400 hover:text-white hover:bg-zinc-800/50'
+            }`}
         >
           Driver View
         </button>
@@ -475,7 +486,7 @@ function VanGoSimulator() {
               <span className="text-[10px] font-bold tracking-widest text-cyan-400 uppercase">Selected Route</span>
               <span className="text-[10px] text-zinc-500 font-mono">Faisalabad, PK</span>
             </div>
-            
+
             <div className="space-y-3 relative z-10">
               <div className="flex items-center gap-3">
                 <div className="w-2.5 h-2.5 rounded-full bg-cyan-400 ring-4 ring-cyan-400/20 shrink-0"></div>
@@ -549,13 +560,12 @@ function VanGoSimulator() {
                     key={idx}
                     disabled={isBooked}
                     onClick={() => setSelectedSeat(isSelected ? null : idx)}
-                    className={`w-8 h-8 rounded-lg flex items-center justify-center text-[10px] font-bold transition-all relative ${
-                      isBooked
-                        ? 'bg-zinc-800/40 border border-zinc-700/30 text-zinc-600 cursor-not-allowed'
-                        : isSelected
+                    className={`w-8 h-8 rounded-lg flex items-center justify-center text-[10px] font-bold transition-all relative ${isBooked
+                      ? 'bg-zinc-800/40 border border-zinc-700/30 text-zinc-600 cursor-not-allowed'
+                      : isSelected
                         ? 'bg-gradient-to-br from-violet-500 to-cyan-500 border border-violet-400 text-white scale-110 shadow-lg'
                         : 'bg-zinc-900 border border-zinc-800 hover:border-violet-500/50 text-emerald-400'
-                    }`}
+                      }`}
                   >
                     {idx + 1}
                   </button>
@@ -595,7 +605,7 @@ function VanGoSimulator() {
                 <span className="text-[9px] text-zinc-500 block mb-1">CNIC (Verification ID)</span>
                 <div className="flex items-center justify-between font-mono text-[10px]">
                   <span>{showCnic ? "35201-8374829-3" : "•••••-•••••••-•"}</span>
-                  <button 
+                  <button
                     onClick={() => setShowCnic(!showCnic)}
                     className="text-zinc-500 hover:text-white"
                   >
@@ -673,7 +683,7 @@ function VanGoSimulator() {
           <div className="space-y-4">
             <div className="flex justify-between items-center pb-2 border-b border-zinc-800">
               <span className="text-xs font-bold text-white uppercase tracking-wider">Driver Route Modal</span>
-              <button 
+              <button
                 onClick={() => setShowRouteModal(false)}
                 className="text-zinc-400 hover:text-white text-xs font-bold"
               >
@@ -769,7 +779,7 @@ function App() {
         setColumns(1);
       }
     };
-    
+
     updateColumns();
     window.addEventListener('resize', updateColumns);
     return () => window.removeEventListener('resize', updateColumns);
@@ -852,7 +862,7 @@ function App() {
 
           <div className="flex items-center gap-2 md:gap-4">
             <motion.a
-              href="https://www.linkedin.com/in/qaiser-jabbar-2b89b922a"
+              href="https://www.linkedin.com/in/qaiserjabbar/"
               target="_blank"
               whileHover={{ scale: 1.05 }}
               className="hidden md:flex items-center gap-2 px-6 py-2.5 rounded-full border border-violet-500/30 hover:border-violet-400 text-sm font-medium transition-all hover:bg-violet-500/10"
@@ -1035,6 +1045,10 @@ function App() {
                 Currently expanding my skillset into QA Automation, API testing, and AI-powered testing methodologies.
                 I thrive in agile environments where collaboration with developers and stakeholders helps deliver
                 exceptional software experiences.
+              </p>
+
+              <p>
+                My expertise also extends to <strong>LLM (Large Language Model) Testing</strong>, including prompt validation, AI hallucination testing, response quality evaluation, and functional and accuracy testing of AI models.
               </p>
 
               <div className="grid grid-cols-2 gap-8 pt-6 border-t border-zinc-800 text-sm">
@@ -1253,7 +1267,7 @@ function App() {
       <section id="fyp" className="py-28 bg-zinc-900 border-t border-zinc-800">
         <div className="max-w-5xl mx-auto px-6">
           <div className="flex flex-col lg:flex-row gap-16 items-center">
-            
+
             {/* Left Content Column */}
             <div className="lg:w-1/2 space-y-8 text-left">
               <motion.div
@@ -1424,7 +1438,7 @@ function App() {
                   "Created and executed 600+ detailed test cases",
                   "Reduced production defects by 76% through improved QA processes",
                   "Implemented automated smoke tests using Cypress",
-
+                  "Conducted functional, UI/UX, regression, and overall application testing on Android, iOS, and macOS platforms to ensure cross-platform quality"
                 ]
               },
               {
